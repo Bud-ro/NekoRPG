@@ -2556,7 +2556,7 @@ item_templates["Twist liek a snek"] = new Book({
     item_templates["幻符灵阵"] = new Props({
         name: "Phantom Rune Spirit Array",
         id: "幻符灵阵",
-        description: "Gather the Moonwheel crystals, focus power, and charge a strike. The attack is far narrower, but deep enough to pierce the hardest Sky Rank metal.<br>Stops working at <span class='realm_cloudy'><b>Nimbus Rank: Stage 4</b></span>!", 
+        description: "Gather the Moonwheel crystals, focus power, and charge a strike. The attack is far narrower, but deep enough to pierce the hardest Sky Rank metal.", 
         value: 24.16e15,
         stats: {
             attack_power: {
@@ -2999,6 +2999,26 @@ item_templates["Twist liek a snek"] = new Book({
             },
             max_health: {
                 multiplier: 1.10,
+            }
+        }
+    });
+    item_templates["血峰之心"] = new Special({
+        name: "Blood Peak Heart",
+        id: "血峰之心",
+        description: "Heavy is the head that wears the crown. The next evolution will surely wash away the tainted blood and purge every impurity!", 
+        value: 166700e15,
+        stats: {
+            attack_power: {
+                multiplier: 1.15,
+            },
+            defense: {
+                multiplier: 1.15,
+            },
+            agility: {
+                multiplier: 1.15,
+            },
+            max_health: {
+                multiplier: 1.15,
             }
         }
     });
@@ -5272,6 +5292,14 @@ item_templates["Twist liek a snek"] = new Book({
         material_type: "metal",
         image: "image/item/iceland_heart.png",
     });
+    item_templates["幻境之心·材"] = new Material({
+        id: "幻境之心·材",
+        name: "Illusion Heart (Material)", 
+        description: "Can no longer be worn; merely a temporary material for crafting the [Blood Peak Heart].", 
+        value: 100e15,
+        material_type: "metal",
+        image: "image/item/fantasy_heart.png",
+    });
     item_templates["晶化合金锭"] = new Material({
         id: "晶化合金锭",
         name: "Crystallized Alloy Ingot", 
@@ -5467,7 +5495,7 @@ item_templates["Twist liek a snek"] = new Book({
         description: "The legend was wrong! The barrier energy is so abundant the Ice Pillar Fish King broke through to Sky Rank: Pinnacle +! Don't tell me the strongest thing here reaches 3+... though without resources it can't break into Nimbus Rank anyway.", 
         value: 864e12,
         effects: [{effect: "饱食 IX", duration: 360}],
-        realmcap:34,
+        realmcap:37,
         image: "image/item/ice_fish_king.png",
     });
 })();
@@ -5768,7 +5796,7 @@ item_templates["Twist liek a snek"] = new Book({
         description: "Similar to the stuff from Mist Island in Swallowed Star, but a notch higher in realm. Usable, and also a material.", 
         value: 9.6e15,
         effects: [{effect: "恢复 C2", duration: 30}],
-        realmcap:34,
+        realmcap:37,
         image: "image/item/wood_core.png",
     });
     item_templates["蘸酱烤肉"] = new UsableItem({
@@ -5776,7 +5804,7 @@ item_templates["Twist liek a snek"] = new Book({
         description: "The sauce is made from heart's blood, but it's packed with life energy, so it's definitely tasty~", 
         value: 21.87e15,
         effects: [{effect: "饱食 X", duration: 90}],
-        realmcap:34,
+        realmcap:37,
         image: "image/item/C1_cooked_meat.png",
     });
     item_templates["灵红补给品"] = new UsableItem({
@@ -5792,7 +5820,7 @@ item_templates["Twist liek a snek"] = new Book({
         description: "Something the ancients buried in the Secret Realm. Not that rare — these supplies were standard issue.", 
         value: 90e15,
         effects: [{effect: "恢复 C4", duration: 60}],
-        realmcap:37,
+        realmcap:39,
         image: "image/item/C4_medicine.png",
     });
     item_templates["燃血鲜花"] = new UsableItem({
@@ -5800,7 +5828,7 @@ item_templates["Twist liek a snek"] = new Book({
         description: "Ordinary A3 flowers that look like this grow all over Puffball Valley. But by the Law of Swallowed Star, 0.01% are B3 Blood-Burst Flowers and one in a hundred million is a C3 Blood-Burning Flower... and here's one!", 
         value: 144e15,
         effects: [{effect: "强化 C3", duration: 90}],
-        realmcap:37,
+        realmcap:41,
         image: "image/item/blood_flower.png",
     });
     item_templates["焚血花王"] = new UsableItem({
@@ -5808,7 +5836,7 @@ item_templates["Twist liek a snek"] = new Book({
         description: "A rare heavenly treasure 6 tiers above the [Blood-Burning Flower]. Its buff doesn't conflict with the [Blood-Burning Flower]'s and is slightly stronger. The next zone's [Blood Peak Heart] needs it too.", 
         value: 4608e15,
         effects: [{effect: "强化 C3G", duration: 1080}],
-        realmcap:37,
+        realmcap:43,
         image: "image/item/blood_flower_king.png",
     });
 
@@ -5817,7 +5845,7 @@ item_templates["Twist liek a snek"] = new Book({
         name: "C6 Fire-Blowing Potion", 
         description: "Each of the character's attacks delays the struck enemy's attack by 1/2 round, but attack speed x0.7.", 
         value: 2500e15,
-        realmcap:34,
+        realmcap:37,
         effects: [{effect: "吹火 C6", duration: 120}],
         image: "image/item/C6_blowfire.png",
     });
@@ -5825,7 +5853,7 @@ item_templates["Twist liek a snek"] = new Book({
         name: "C6 Blood Evasion Potion", 
         description: "Character agility x(1 + HP ratio/40%) (3.5x at full HP), but loses 1% HP.", 
         value: 2500e15,
-        realmcap:34,
+        realmcap:37,
         effects: [{effect: "血遁 C6", duration: 120}],
         image: "image/item/C6_bloododge.png",
     });
@@ -5833,7 +5861,7 @@ item_templates["Twist liek a snek"] = new Book({
         name: "C6 Hardening Potion", 
         description: "The character ignores 50% of the portion of enemy attack exceeding their defense, but Normal Attack Multiplier x0.4.", 
         value: 2500e15,
-        realmcap:34,
+        realmcap:37,
         effects: [{effect: "硬化 C6", duration: 120}],
         image: "image/item/C6_harden.png",
     });
@@ -5841,7 +5869,7 @@ item_templates["Twist liek a snek"] = new Book({
         name: "C6 Oppression Potion", 
         description: "Damage dealt x1.25*(character ATK+DEF)/(enemy ATK+DEF). It got buffed because if your ATK+DEF already exceeds the enemy's, do you even need this buff!", 
         value: 2500e15,
-        realmcap:34,
+        realmcap:37,
         effects: [{effect: "压制 C6", duration: 120}],
         image: "image/item/C6_overwhelm.png",
     });
@@ -6296,6 +6324,12 @@ item_templates["Twist liek a snek"] = new Book({
         value: 0,
         image: "image/item/A1_break_trance.png",
     });
+    item_templates["至纯精血"] = new Loot({
+        name: "Pure Blood Essence", 
+        description: "Blood essence drawn out with Blood Peak's arcane art and Starlight Skyhue. Extremely pure, brimming with overflowing killing intent and a trace of beast-god blood. In the future it can help absorb Xuelo Crystals. (Price is 0 because no merchant dares buy such heretical goods)", 
+        value: 0,
+        image: "image/item/C4_blood_essence.png",
+    });
     item_templates["凝实荒兽森林感悟"] = new  UsableItem({
         name: "Crystallized Wild Beast Forest Insight",
         description: "A complete insight compiled from fragmented battle insights, can be used to break through to Earth Rank or accumulate experience.",
@@ -6455,10 +6489,10 @@ item_templates["Twist liek a snek"] = new Book({
         name: "Intermediate Evolution Crystal Shard", 
         description: "A crystal shard born of the abundant energy between heaven and earth; on contact it turns into a massive amount of usable XP. Grants 1000T XP, or wait for [Act IV] to craft an [Intermediate Evolution Crystal] and break into Nimbus Rank.", 
         value: 3e15,
-        E_value: 1000e12,
+        E_value: 1e16,
         effects:[],
         C_value: 2,
-        realmcap:28,
+        realmcap:31,
         image: "image/item/evolve_1e16_shard.png",
     });
     item_templates["一捆高能凝胶"] = new Loot({
@@ -6718,7 +6752,7 @@ item_templates["Twist liek a snek"] = new Book({
         value: 72e15,
         image: "image/item/ice_bone.png",
     });
-    //4-5 价格max=144.
+    //4-5 价格max=144. C4核心 灰暗军魂 血凝晶 亮青碎片 鲜红碎片
     item_templates["C4·能量核心"] = new Loot({
         name: "C4 Energy Core", 
         description: "It's red hot... looks like it's not far from exploding. After Domain Rank, consciousness and energy collapse and merge into the primal core, so these Energy Cores can no longer be obtained.", 

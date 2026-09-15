@@ -288,7 +288,7 @@ stances["SR_Double"] = new Stance({
 stances["SR_Blood"] = new Stance({
     name: "Starlight Skyhue: Blood Slaughter",
     id: "映星天彩·血杀",
-    description: "An arcane art with lifesteal. Lifesteal rate is 1% + 0.1% x [Starlight Skyhue] level, capped at your max HP. Base values similar to [Double Rainbow]. Note it only drains HP that actually exists — putting an enemy into negative HP doesn't increase your recovery.",
+    description: "An arcane art with lifesteal. Lifesteal rate is 1% + 0.1% x [Starlight Skyhue] level. Note it only drains HP that actually exists — putting an enemy into negative HP doesn't increase your recovery. Once [Blood Essence Refining] is unlocked, every 10B of healing beyond your max HP gives a 0.01% chance to obtain [Pure Blood Essence].",
     related_skill: "ReflectStarSkyRainbow",
     stat_multipliers: {
         attack_speed: 1.10,

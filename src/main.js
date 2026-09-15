@@ -15,7 +15,7 @@ import { character,
          update_character_stats, get_total_skill_level,
          get_skill_xp_gain } from "./character.js";
 import { activities } from "./activities.js";
-import { end_activity_animation, 
+import { end_activity_animation, format_numberL,
          update_displayed_character_inventory, update_displayed_trader_inventory, sort_displayed_inventory, sort_displayed_skills,
          update_displayed_money, log_message,
          update_displayed_enemies, update_displayed_health_of_enemies,
@@ -63,6 +63,7 @@ import { end_activity_animation,
          clear_levelary_tooltip,
          update_displayed_family,
          update_displayed_family_members,
+         get_character_power,
         } from "./display.js";
 import { compare_game_version, get_hit_chance } from "./misc.js";
 import { stances } from "./combat_stances.js";
@@ -109,19 +110,27 @@ window.REALMS=[
 [23,"Sky Rank: Stage 5",16000000,60e8,320e12,"sky"],//100e
 [24,"Sky Rank: Stage 6",40000000,150e8,1120e12,"sky"],//250e 
 [25,"Sky Rank: Stage 7",72500000,350e8,6000e12,"sky"],//600e 
-[26,"Sky Rank: Stage 8",3e8,900e8,2.4e16,"sky"],//1500e
+[26,"Sky Rank: Stage 8",3.15e8,900e8,2.4e16,"sky"],//1500e
 [27,"Sky Rank: Pinnacle",8e8,1500e8,7.2e16,"sky"],//3000e 
-[28,"Sky Rank: Breakthrough",16e8,3000e8,21.6e16,"sky"],//6000e 
-[29,"Nimbus Rank: Stage 1",40e8,6000e8,100e16,"cloudy"],//1.2z
-[30,"Nimbus Rank: Stage 2",150e8,28000e8,1200e16,"cloudy"],//4z 
-[31,"Nimbus Rank: Stage 3",600e8,5.5e12,7200e16,"cloudy"],//9.5z 应为4800e16?
-[32,"Nimbus Rank: Stage 4",1200e8,10.5e12,170.1411e36,"cloudy"],//21.0z 
-[33,"Nimbus Rank: Stage 5",1,1,1,"cloudy"],//下面没填数据
-[34,"Nimbus Rank: Stage 6",1,1,1,"cloudy"],
-[35,"Nimbus Rank: Stage 7",1,1,1,"cloudy"],
-[36,"Nimbus Rank: Stage 8",1,1,1,"cloudy"],
-[37,"Nimbus Rank: Pinnacle",1,1,1,"cloudy"],
+[28,"Sky Rank: Breakthrough",17.5e8,3000e8,21.6e16,"sky"],//6000e 
 
+[29,"Nimbus Rank: Stage 1",45e8,6000e8,100e16,"cloudy"],//75e 1.2z
+[30,"Nimbus Rank: Stage 2",150e8,28000e8,600e16,"cloudy"],//225e 4z 
+[31,"Nimbus Rank: Stage 3",375e8,4.5e12,3600e16,"cloudy"],//600e 8.5z 
+[32,"Nimbus Rank: Stage 4 (Early)",600e8,7.5e12,14400e16,"cloudy"],//1200e 14z 
+[33,"Nimbus Rank: Stage 4 (Late)",800e8,10e12,170.1411e36,"cloudy"],//2000e 24z 
+//1500e 划分:600+900
+[34,"Nimbus Rank: Stage 5 (Early)",1,1,1,"cloudy"],//下面没填数据
+[35,"Nimbus Rank: Stage 5 (Late)",1,1,1,"cloudy"],
+[36,"Nimbus Rank: Stage 6 (Early)",1,1,1,"cloudy"],
+[37,"Nimbus Rank: Stage 6 (Late)",1,1,1,"cloudy"],
+[38,"Nimbus Rank: Stage 7 (Early)",1,1,1,"cloudy"],
+[39,"Nimbus Rank: Stage 7 (Late)",1,1,1,"cloudy"],
+[40,"Nimbus Rank: Stage 8 (Early)",1,1,1,"cloudy"],
+[41,"Nimbus Rank: Stage 8 (Late)",1,1,1,"cloudy"],
+[42,"Nimbus Rank: Pinnacle (Early)",1,1,1,"cloudy"],
+[43,"Nimbus Rank: Pinnacle (Late)",1,1,1,"cloudy"],
+//前期后期2:3
 ];
 //境界，X级存储了该等级的数据
 //命名空间：0为境界编号，1为境界名（含颜色），2为提升属性，3为增加血量，4为需要经验值，5为display时使用realm_xxx类
@@ -134,6 +143,7 @@ const global_flags = {
     is_family_enabled: false,
     is_evolve_studied:false,
     is_moonwheel_unlocked: false,
+    is_Cblood_unlocked: false,
     qx_status: 0,
     lq_status: 0,//0:离开 1:杀害 2:侵犯
     qz_percent: 0,//牵制-从入门到精通 获取的百分比
@@ -147,12 +157,13 @@ const flag_unlock_texts = {
     is_evolve_studied: "You have mastered the method to condense [Basic Evolution Crystal]!",
     is_moonwheel_unlocked: "You have mastered the crafting method for [Silver Frost Moonwheel]!",
     is_family_enabled: "[Family system] activated! (third tab, bottom right)",
+    is_Cblood_unlocked: "You have gained the ability to [Refine Blood Essence]! (fight in the [Blood Slaughter] stance to refine it)",
 }
 
 // special stats
 
 //infinity combat
-let inf_combat = {"A6":{cur:6,cap:8},"A7":{cur:0}, "VP":{num:0}, "RM":0,"MP":0,"B3":0,"ST":0,"S3":{live:false,sp:0,b1:8,b2:8,b3:0},"InP":0};
+let inf_combat = {"A6":{cur:6,cap:8},"A7":{cur:0}, "VP":{num:0}, "RM":0,"MP":0,"B3":0,"ST":0,"S3":{live:false,sp:0,b1:8,b2:8,b3:0},"InP":0,"DF":0};
 //A6:秘境
 //A7:赶往声律城
 //RM:不是现实机器。是Realm(领域)层数
@@ -163,6 +174,7 @@ let inf_combat = {"A6":{cur:6,cap:8},"A7":{cur:0}, "VP":{num:0}, "RM":0,"MP":0,"
 //B6:拯救商人数
 //ST:SaveTime(上次保存时间)
 //S3:第三幕最终战，live表示开战与否，sp灵魂之力,b1b2b3是怪物数。
+//DF:DiggingFilter,低阶宝藏鱼过滤器。
 
 //vis可见性，num数量,break/die0代表无记录 正值代表数目 负值代表经过天数，ali1~5代表五种家族态度
 let family_data = {
@@ -172,6 +184,7 @@ let family_data = {
     re_gain:0,
     influ:0,
     re_influ:0,
+    cap:27,
 }
 
 //in seconds
@@ -570,6 +583,12 @@ function change_location(location_name) {
     clear_all_enemy_attack_loops();
     clear_character_attack_loop();
     clear_enemies();
+
+    if(active_effects["神帝之力"]!=undefined){
+        delete active_effects["神帝之力"];
+        
+        character.stats.add_active_effect_bonus();
+    }
 
     if(typeof current_location !== "undefined" && current_location.name !== location.name ) { 
         //so it's not called when initializing the location on page load or on reloading current location (due to new unlocks)
@@ -1724,6 +1743,8 @@ function do_enemy_attack_loop(enemy_id, count, E_round = 1,isnew = false) {//E_r
     if(current_enemies[enemy_id].spec.includes(54)) Spec_S += "[HP Limit]";
     if(current_enemies[enemy_id].spec.includes(55)) Spec_S += "[Greed+]";
     
+    if(current_enemies[enemy_id].spec.includes(70)) Spec_S += "[Greed ω]";
+    
     if(isnew) {
         cd_needed[enemy_id] = 1000 / current_enemies[enemy_id].stats.attack_speed;
         cur_cd[enemy_id] = 0;
@@ -2105,6 +2126,9 @@ function do_enemy_combat_action(enemy_id,spec_hint,E_atk_mul = 1,E_dmg_mul = 1) 
         spec_mul *= (1 - 0.01*(character.money/attacker.spec_value[55]));
         spec_mul = Math.max(spec_mul,0.2);
     }
+    if(attacker.spec.includes(70)){//贪婪 ω
+        spec_mul /= (1 + (character.money/attacker.spec_value[70]) ** 0.5);
+    }
 
     if(attacker.spec.includes(7)) spec_mul *= 1.5;//撕裂
     
@@ -2119,6 +2143,15 @@ function do_enemy_combat_action(enemy_id,spec_hint,E_atk_mul = 1,E_dmg_mul = 1) 
         }
     }//血杀
     
+    if(attacker.spec.includes(71)){
+        if(active_effects["神帝之力"]==undefined){
+            spec_mul = 0;
+            spec_hint += "[God-Emperor: Shield]"
+        }
+        active_effects["神帝之力"] = new ActiveEffect({...effect_templates["神帝之力"], duration:5});
+        
+        character.stats.add_active_effect_bonus();
+    }//神帝之力
 
     let E_atk_mul_f = E_atk_mul;
     if(attacker.spec.includes(42) && E_atk_mul != 1)
@@ -2772,11 +2805,25 @@ function do_character_combat_action({target, attack_power}, target_num,c_atk_mul
         }
         if(current_stance == 'SR_Blood'){
             let extract_blood = skills["ReflectStarSkyRainbow"].current_level * 0.001 + 0.01;//吸血倍率
-            let pre_health = character.stats.full.health
+            let pre_health = character.stats.full.health;
+            let over_recover = 0;
             character.stats.full.health += damage_dealt * extract_blood;
+            over_recover = character.stats.full.health;
             character.stats.full.health = Math.min(character.stats.full.health,character.stats.full.max_health);
-
+            over_recover -= character.stats.full.health;
             log_message(`${character.name} recovered ${format_number(character.stats.full.health - pre_health)} HP [Lifesteal ${(1+skills["ReflectStarSkyRainbow"].current_level*0.1).toFixed(1)}%]`, "hero_regened");
+            //console.log(over_recover);
+            if(global_flags["is_Cblood_unlocked"] && (over_recover != 0)){//精血解锁>存在超疗
+                log_message(`Overflow of ${format_number(over_recover)} healing -> ${format_numberL(over_recover/1e14)} Blood Essence yield`, "hero_regened");
+                over_recover /= 1e14;
+                let CBlood = Math.floor(over_recover);
+                over_recover -= CBlood;
+                if(Math.random()<over_recover) CBlood += 1;
+                if(CBlood != 0){
+                    log_message(`Refined ${CBlood} [Pure Blood Essence]!`, "hero_regened");
+                    add_to_character_inventory([{ "item": getItem(item_templates["至纯精血"]), "count": CBlood }]);
+                }
+            }
         }
 
         if(target.spec.includes(32)){
@@ -3639,7 +3686,15 @@ function use_item(item_key,stated = false){
         {
             log_message(`Your realm is <span class=realm_${window.REALMS[character.xp.current_level][5]}>${window.REALMS[character.xp.current_level][1]}</span>, which exceeds <span class=realm_${window.REALMS[item_templates[id].realmcap][5]}>${window.REALMS[item_templates[id].realmcap][1]}</span>, so you cannot use ${item_templates[id].getName()}`, `gather_loot`);
             
-            remove_from_character_inventory([{item_key}]);
+            let over_key = item_templates[id].getInventoryKey(); //upstream builds this from .name, which is the key there but the display name here
+            let over_cnt = character.item_inventory_cnt(over_key);
+            if(stated && over_cnt >= 100){
+                
+                log_message(`To avoid potential lag from batch use, all ${item_templates[id].name} have been cleared.`, `gather_loot`);
+            
+                remove_from_character_inventory([{item_key: over_key, item_count: over_cnt}]);
+            }
+            else remove_from_character_inventory([{item_key}]);
             return;
         }
     }
@@ -3786,7 +3841,7 @@ function use_item(item_key,stated = false){
 
     if(E_value != 0)
     {
-        let E_modi = (C_value==2)?(0.2**(Math.max(0,character.xp.current_level-19))):(1);
+        let E_modi = (E_value==1e11)?(0.2**(Math.max(0,character.xp.current_level-19))):(1);
         add_xp_to_character(E_value*E_modi,true,false,C_value);
         log_message(`Used ${item_templates[id].getName()}, gained ${format_number(E_value*E_modi)} XP${E_modi==1?"":`(under-realm penalty -${format_number((1-E_modi)*100)}%)`}`,"gather_loot");
         if(E_modi != 1){
@@ -4114,9 +4169,10 @@ function load(save_data) {
     total_deaths = save_data.total_deaths || 0;
     total_crafting_attempts = save_data.total_crafting_attempts || 0;
     total_crafting_successes = save_data.total_crafting_successes || 0;
-    inf_combat = save_data.inf_combat || {"A6":{cur:6,cap:8},"A7":{cur:0},"VP":{num:0}};//无限秘境
-    family_data = save_data.family_data || {};
+    inf_combat = save_data.inf_combat || {"A6":{cur:6,cap:8},"A7":{cur:0},"VP":{num:0},"DF":0};//无限秘境
+    family_data = save_data.family_data || {cap:27};
     if(!Array.isArray(family_data.mem) || !family_data.mem[0]) init_family(); //saves from before the family system (or corrupted ones) lack the structure
+    family_data.cap ||= 27; //saves from before V3.44 lack the power-based cap
     name_field.value = save_data.character.name;
     character.name = save_data.character.name;
     character.bonus_skill_levels = save_data.character.bonus_skill_levels;
@@ -4154,10 +4210,6 @@ function load(save_data) {
     const is_from_before_eco_rework = compare_game_version("v0.3.5", save_data["game version"]) == 1;
     setLootSoldCount(save_data.loot_sold_count || {});
 
-    update_displayed_family();
-    update_displayed_family_members();
-    document.getElementById("baby_born_num").value = family_data.baby ?? 0;
-    //重载家族
 
     character.money = (save_data.character.money || 0) * ((is_from_before_eco_rework == 1)*10 || 1);
     update_displayed_money();
@@ -4186,8 +4238,9 @@ function load(save_data) {
             let Luck_gain = (this_realm[0]==19?0.2:0.1);
             character.stats.flat.level.luck = ( character.stats.flat.level.luck || 0) + Luck_gain;
         }
-        if(this_realm[0]>=29 && this_realm[0]<=37){
+        if(this_realm[0]>=29 && this_realm[0]<=43){
             let SCGV_gain = (this_realm[0]==29?4:2);
+            if(this_realm[0]>32 && this_realm[0]%2==1) SCGV_gain = 0;//小阶段内突破
             character.stats.flat.level.SCGV = ( character.stats.flat.level.SCGV || 0) + SCGV_gain;
         }
         if(this_realm[0]==19){
@@ -4200,6 +4253,8 @@ function load(save_data) {
         if(this_realm[0]>=9) total_skill_xp_multiplier += 0.05;
         if(this_realm[0]>=19) total_skill_xp_multiplier += 0.15;
         if(this_realm[0]>=29) total_skill_xp_multiplier += 0.20;
+        
+        if(this_realm[0]>32 && this_realm[0]%2==1) total_skill_xp_multiplier -= 0.40;
         character.xp_bonuses.multiplier.levels.all_skill = (character.xp_bonuses.multiplier.levels.all_skill || 1) * total_skill_xp_multiplier;
         //复制粘贴的升级代码，只不过没有提示
         //注：以后升级代码需要在这里多写一份。
@@ -4213,6 +4268,8 @@ function load(save_data) {
     else if(character.xp.current_level >= 9 && character.xp.current_level <= 18) E_body.classList.add('terra_root');
 
 
+    
+    
     Object.keys(save_data.skills).forEach(function(key){ 
         if(key === "Literacy") {
             return; //done separately, for compatibility with older saves (can be eventually remove)
@@ -4799,6 +4856,12 @@ function load(save_data) {
     update_displayed_health();
     //load current health
     
+    update_displayed_family();
+    update_displayed_family_members();
+    document.getElementById("baby_born_num").value = family_data.baby;
+    //重载家族
+    if(skills["GroundDigging"].total_xp >= 1) add_xp_to_skill({skill:skills["GroundDigging"],xp_to_add:0.01,should_info:false,use_bonus:false});
+
     update_displayed_effects();
     if(save_data["enemy_killcount"]) {
         
@@ -5441,7 +5504,7 @@ let angle_time = 0.00;//记录上面那个生成函数的输入
 function summon_fish(){
     fish_id += 1;
     let NewFish = {id:fish_id};
-    let RNG_index =  Math.random() * Math.random() + skills["GroundDigging"].current_level * 0.01;//初始状态18%出二阶，最终状态50%一阶42%二阶8%三阶
+    let RNG_index =  (Math.random() + Math.random())/2 + skills["GroundDigging"].current_level * 0.01;//初始状态18%出二阶，最终状态50%一阶42%二阶8%三阶
     for(let f=0;f<=3;f+=1){
         if(RNG_index >= dig_loots[f][0]) NewFish.tier = f;
     }
@@ -5481,10 +5544,13 @@ function start_digging_minigame(){
     claw_angle = 0.00,angle_time = 0,claw_op = 1;//三角函数模式，每秒运行2pi(0.2+0.02*value)
     claw_length = 0.00,claw_x = 200,claw_y = 0;
     claw_fish = -1;
+    if(inf_combat.DF==undefined) inf_combat.DF = 0;
+    
+    document.getElementById("digging_filter").innerText=inf_combat.DF;
     const DiggingId = setInterval(() => {
         fish_cd -= frametime;
         if(fish_cd <= 0){
-            fish_cd += 3 - skills["GroundDigging"].current_level * 0.1;
+            fish_cd += 3 - skills["GroundDigging"].current_level * 0.125;
             summon_fish();
         }//生成鱼
         Object.keys(fish_list).forEach(sfish => {
@@ -5531,7 +5597,7 @@ function start_digging_minigame(){
             let caught_fish = -1;
             Object.keys(fish_list).forEach(skey => {
                 let sfish = fish_list[skey];
-                if(caught_fish == -1 && ((sfish.px - claw_x - Math.sin(-claw_angle) * 32)**2 + (sfish.py - claw_y - Math.cos(claw_angle) * 32)**2 < (16+0.5*skills["GroundDigging"].current_level)**2)){//距离判定(钳子中心点碰触)
+                if((sfish.tier >= inf_combat.DF) && caught_fish == -1 && ((sfish.px - claw_x - Math.sin(-claw_angle) * 32)**2 + (sfish.py - claw_y - Math.cos(claw_angle) * 32)**2 < (16+0.8*skills["GroundDigging"].current_level)**2)){//距离判定(钳子中心点碰触)
                     caught_fish = sfish.tier;
                     delete fish_list[skey];//鱼被抓走了！
                 }
@@ -5559,8 +5625,34 @@ function claw_use()
 {
     if(claw_op == 1) claw_op = 2;
 }
+function filter_up(){
+    if(inf_combat.DF<=2) inf_combat.DF += 1;
+    document.getElementById("digging_filter").innerText=inf_combat.DF;
+}
+function filter_down(){
+    if(inf_combat.DF>=1) inf_combat.DF -= 1;
+    document.getElementById("digging_filter").innerText=inf_combat.DF;
+}
+
+function digging_t(){
+    if(character.equipment.special?.name == "Illusion Heart")
+    {
+        character.equipment.special = null;
+        add_to_character_inventory([{item: item_templates["幻境之心·材"], count: 1}]);
+        update_displayed_equipment(); 
+        character.stats.add_all_equipment_bonus();
+        update_displayed_stats();
+        log_message("Your [Illusion Heart] has been converted into [Illusion Heart (Material)],","combat_loot");
+        log_message("which can be upgraded further into the [Blood Peak Heart].","combat_loot");
+    }
+    else log_message("Please equip the [Illusion Heart] and try again!","combat_loot");
+    //借用代码……
+}
 window.leave_digging = leave_digging;
 window.claw_use = claw_use;
+window.filter_up = filter_up;
+window.filter_down = filter_down;
+window.digging_t = digging_t;
 //地层钻探小游戏
 
 
@@ -6253,6 +6345,7 @@ function init_family(){
     re_gain:0,
     re_influ:0,
     influ:0,
+    cap:27,
     }
     for(let r = 1; r <= 99 ; r += 1){ family_data.mem[r] = {vis:false,num:0.0,break:0,die:0,ali:2};}
     //console.log(family_data.mem[r])}
@@ -6279,8 +6372,8 @@ function update_family_data_sign(num,realm,op)//num当前【出事】人数，re
 function get_baby_cost(num){
     if(num<=1e4) return 1e5 * num;
     if(num<=1e8) return 1e3 * num ** 1.5;
-    if(num<=1e12) return 10 * num ** 1.75;
-    return 0.01 * num ** 2;
+    if(num<=1e12) return 0.1 * num ** 2.0;
+    return 1e-7 * num ** 2.5;
 }
 let ali_data = [[],
 [0.4,1,1],
@@ -6289,6 +6382,21 @@ let ali_data = [[],
 [5,10,60],
 [20,30,300],
 ]//5个档次
+const PNtIC = [0,0,0,0,0,0,0,0,0,
+    0,0,0,0,0,0,0,0,0,
+    0,0,0,0,0,0,0,0,0,
+    6660e8,18005e8,69500e8,41.4e12,116.6e12,322.5e12,720e12,2639e12,170.11e36/*WIP */
+    ];//PowerNeededtoIncreaseCap
+    //考虑敏捷(*1.5),暴击攻速一类(*2)，和等级最弱vs横压一级的需求，需求暂定为攻防和五倍
+    //云霄2：腐毒仙子，回春衰弱+20%，攻防和1110亿，最终结果为6660亿
+    //云霄3：奸诈的恶棍，求援败移不增战力，攻防和3601亿，最终结果为18005亿
+    //云霄4：红宝石近卫，无技能，攻防和1.39兆，最终结果为6.95兆
+    //云霄5：破败混乱骑士，反转衰弱+20%，攻防和6.9兆，最终结果为41.4兆
+    //云霄6：狗头军师，同调+10%，攻防和21.2兆，最终结果为116.6兆
+    //云霄7：清音谷髅，回风+50%，攻防和43兆，最终结果为322.5兆
+    //云霄8：丹阳殿调和师，饮剑饮盾忽略，攻防和144兆，最终结果为720兆
+    //云霄9：兔女郎舞者，光环+40%，攻防和377兆，最终结果为2639兆
+    //领域1：WIP
 function update_family_daily(){
     //realm_rate;//0突破率 1暴毙率 2赚钱率
     //每个境界先计算暴毙，再计算突破:
@@ -6303,10 +6411,21 @@ function update_family_daily(){
             update_family_data_sign(rel_die,r,2);
         }
     }//暴毙计算
+    while(get_character_power()>=PNtIC[family_data.cap]){
+        if(active_effects["神帝之力"]!=undefined){
+            log_message(`${character.name} is carrying a temporary God-Emperor's Power; however strong, that's just a five-second wonder.`,"combat_loot");
+            log_message(`The family system's <span class="${realm_rate[family_data.cap+1][4]}"> ${realm_rate[family_data.cap+1][3]} </span> will not be unlocked!`,"combat_loot");
+            break;        
+        }
+        log_message(`Because ${character.name}'s power exceeded ${format_number(PNtIC[family_data.cap])}, the family system unlocked <span class="${realm_rate[family_data.cap+1][4]}"> ${realm_rate[family_data.cap+1][3]} </span>!`,"combat_loot")
+        family_data.cap += 1;
+    }
+    //增加上限
+
     for(let r=99;r>=1;r-=1){
         if(family_data.mem[r-1].vis){
-            if(r>27 && character.xp.current_level < r) continue;
-            //本次要突破的境界超过【云霄级一阶】云霄1 r=27 29时最多可以允许r=28
+            if(r>27 && family_data.cap < r) continue;
+            //family_data.cap是目前开放最高等级，27对应云霄1
 
             let rel_break = binary_distri(family_data.mem[r-1].num,realm_rate[r-1][0] * ali_data[family_data.mem[r-1].ali][1])
             
@@ -6753,7 +6872,7 @@ function update_quests(){
             else{
                 inf_combat.InP = inf_combat.InP || 0;
                 quests.innerHTML += `<b><span style="color:#ff11dd">Altar of Faith</span> </b> - Refine influence<img src='image/item/B9_soul.png'> to push back the gem soft cap<br>`;
-                quests.innerHTML += "<div id = 'influ_consumer' class = 'influ_consume_button' onclick='influ_consume()'>Refine 1% of Nayaka influence</div>"
+                quests.innerHTML += "<div id = 'influ_consumer' class = 'influ_consume_button' onclick='influ_consume()'>Refine 10% of Nayaka influence</div>"
                 quests.innerHTML += `<span style="color:lightskyblue">Refined influence: ${format_number(inf_combat.InP)}<img src='image/item/B9_soul.png'></span> <br>(Bonus: <span style="color:#ff11dd">+${(format_number(0.5*(Math.log10(inf_combat.InP+1) ** 1.5)))}</span>)<br><br><br><br>`;
                 //心境三重
             }
@@ -6803,8 +6922,8 @@ function coin_consume(){
 function influ_consume(){
     inf_combat.InP = inf_combat.InP || 0;
     
-    inf_combat.InP += family_data.influ * 0.01;
-    family_data.influ *= 0.99;
+    inf_combat.InP += family_data.influ * 0.1;
+    family_data.influ *= 0.9;
 
 
     document.getElementById("family_influ").innerHTML = format_number(family_data.influ);
@@ -7012,5 +7131,5 @@ export { current_enemies, can_work,
         global_flags,
         total_crafting_successes,total_crafting_attempts,
         get_time_passed,family_data,init_family,
-        realm_rate,
+        realm_rate, PNtIC,
         character_equip_item, get_baby_cost };

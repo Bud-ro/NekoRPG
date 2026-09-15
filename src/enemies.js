@@ -9824,6 +9824,31 @@ C4 225851433717/365435296162/591286729879
         loot_list: [
         ],
     });
+    enemy_templates["昊荒[BOSS]"] = new Enemy({
+        name: "Haohuang [BOSS]", 
+        description: "In his years at Shenghuan City he tempered a will of iron. Faced with the money that once left him utterly helpless, he only goes a little easy. It's not as if letting Neko through would bankrupt him.", 
+        xp_value: 956722026041, 
+        rank: 4598,
+        image: "image/boss/B4501.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 5</b></span>",
+        spec: [20,51,70],
+        spec_value:{70:100000e15},
+        stats: {health: 7396e12, attack: 3.481e12, agility:9900e8, attack_speed: 2.0, defense:2890e8}, //血量200x
+        loot_list: [
+        ],
+    });
+    enemy_templates["大青王尤斯纳[BOSS]"] = new Enemy({
+        name: "Great Blue King Yusna [BOSS]", 
+        description: "Note that the power of the [God-Emperor of Gambling] won't instantly refill your HP. Think about which healing methods scale proportionally~", 
+        xp_value: 27777890035288, //C7+ = C8--
+        rank: 4599,
+        image: "image/boss/B4502.png",
+        realm: "<span class=realm_world><b>Nimbus Rank: Stage 8 --</b></span>",
+        spec: [23,62,71],
+        stats: {health: 132000e12, attack: 56e12, agility:16e12, attack_speed: 1.2, defense:14e12}, //血量200x
+        loot_list: [//3300e12*20
+        ],
+    });
 /*
 
 B8 11'3490'3170           /18'3631'1903           exp

@@ -74,3 +74,17 @@ The `english` branch (translation of upstream V2.22c) was merged with upstream `
 ### Remaining Chinese (intentional)
 
 Same as the list above, plus: `changelog.html` / `changelog_old.html` (upstream changelog, not translated), `Plan.txt`, developer comments, and the `ZoneTpMap` / `烈日祝福·` key strings noted above.
+
+## V3.47f merge (2026-09-15)
+
+Upstream V3.44–V3.47f (`a5cf24d`) merged into `english-v3`; `main` fast-forwarded to the same commit. Conflicts (12 files) were resolved by keeping the translated text and re-applying upstream's logic change to it; strings that auto-merged in Chinese were then translated by hand (see the glossary's V3.44–V3.47f section). `changelog.html` is translated through V3.47.
+
+Deviations from upstream, all in code, none affecting save format:
+
+- `use_item` over-cap batch clear: upstream builds the inventory key from `.name`; here it uses `getInventoryKey()` (the key is Chinese, the name is English).
+- `digging_t()` compares the equipped special's display name (`"Illusion Heart"`), matching how the rest of this branch compares equipment.
+- index.html: upstream's `toLocateString` typo in the "sell Big Bro Feng" message would throw; corrected to `toLocaleString`.
+- dialogues.js: the temporary Blood Essence Stele textline `jxsb` had `locks_lines: ["jsxb"]` (typo) which throws on click; corrected.
+- `load()` keeps this branch's `init_family()` guard for pre-family saves and additionally defaults `family_data.cap` to 27 for pre-V3.44 saves.
+
+`tests/v347.spec.js` walks the new content headlessly (realm table, ranking, family cap hints, Haohuang dialogue, Reputation Merchant III, Blood Essence unlock, Stratum Drilling filter/converter, both boss fights incl. Greed ω and God-Emperor's Shield, save round-trip fields).

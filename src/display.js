@@ -13,7 +13,7 @@ import { current_enemies, options,
     global_flags, get_enemy_killcount,
     total_crafting_successes,total_crafting_attempts,
     get_time_passed,family_data,init_family,
-    realm_rate, get_baby_cost,
+    realm_rate, get_baby_cost, PNtIC,
     inf_combat} from "./main.js";
 import { dialogues } from "./dialogues.js";
 import { activities } from "./activities.js";
@@ -212,7 +212,7 @@ function format_number(some_number)
     if(some_number <= 1e-8) return '0';
     let len=Math.floor(Math.log10(some_number)) + 1;//位数！
     if(some_number<1e-4) f_result += '0';
-    if(options.option_format_change && some_number > 1e6){
+    if(some_number > 1e53 || (options.option_format_change && some_number > 1e6)){
         len--;//exp
         some_number *= 0.1 ** len;
         f_result += some_number.toFixed(2);
@@ -1829,6 +1829,7 @@ function create_location_choices({location, category, add_icons = true, is_comba
                     else {
                         action.innerHTML = `<span style="color:#ffc0c0"><i class="material-icons">warning_amber</i>  ` + "Enter [" + location.connected_locations[i].location.name+"]</span>";
                     }
+                    
                 }
             
                 action.classList.add("action_travel");
@@ -2754,6 +2755,27 @@ function update_displayed_health() { //call it when using healing items, resting
     //死线(3/3)
 }
 
+function get_character_power(){
+    let proto_rank = (character.stats.full.attack_power + character.stats.full.defense + character.stats.full.agility);
+    proto_rank *=  ((character.stats.full.attack_mul || 1)  * character.stats.full.attack_speed * (1 + (character.stats.full.crit_multiplier  - 1 ) *character.stats.full.crit_rate)) ** 0.5;
+    //攻防敏是按正常的来
+    //平均暴击&普攻倍率&攻速^0.5.
+    return proto_rank;
+
+}//战力函数
+function get_power_rank(cur_power){
+    let lgrank = Math.log10(cur_power);
+    let lgresult = 0;
+    if(lgrank < 3.84) lgresult = 14 - 0.11 * lgrank ** 2;
+    else if(lgrank < 7.903) lgresult = 15.352 - 0.77 * lgrank;
+    else lgresult = 18.352 - 1.3 * lgrank + 0.019 * lgrank ** 2;
+    //
+    return Math.round(Math.max(1,Math.pow(10,lgresult)));
+}
+window.get_character_power = get_character_power;
+window.get_power_rank = get_power_rank;
+
+
 function update_displayed_stats() { //updates displayed stats
     const A_mul = document.getElementById("A_mul_slot");
     A_mul.innerHTML = character.xp.current_level<=8?"Locked":"A.mul:";
@@ -2821,24 +2843,18 @@ function update_displayed_stats() { //updates displayed stats
     });
     //calculating ranks
 
-    const chara_rank = (character.stats.full.attack_mul || 1) * (character.stats.full.attack_power + character.stats.full.defense + character.stats.full.agility) * character.stats.full.attack_speed  * (1 + (character.stats.full.crit_multiplier  - 1 ) *character.stats.full.crit_rate)
-    //攻防敏*攻速*（暴击率*暴击额外伤害+1）
+    const chara_rank = get_character_power()//攻防敏*攻速*（暴击率*暴击额外伤害+1）
     //character_rank_div.innerText = `战力: ${chara_rank}`;//看战力以拟合后续【排位】曲线
-    let lgrank = Math.log10(chara_rank);
-    let lgresult = 0;
-    if(lgrank < 3.84) lgresult = 14 - 0.11 * lgrank ** 2;
-    else if(lgrank < 7.903) lgresult = 15.352 - 0.77 * lgrank;
-    else lgresult = 18.352 - 1.3 * lgrank + 0.019 * lgrank ** 2;
-    //
-    let chara_result = Math.round(Math.max(1,Math.pow(10,lgresult)));
     
-    character_rank_div.innerText = `Yangang Ranking: ` + chara_result.toLocaleString('en-US');
+    
+    character_rank_div.innerText = `Yangang Ranking: ` + get_power_rank(get_character_power()).toLocaleString('en-US');
     
 
 
 
     update_displayed_health();
 }
+
 
 function update_stat_description(stat) {
     let target;
@@ -3652,8 +3668,8 @@ function update_displayed_family() {
         document.getElementById("family_timer_real").innerText = Math.ceil(re_time / time_speed) + 's'
         document.getElementById("family_baby_cost").innerHTML = format_money(get_baby_cost(family_data.baby));
         document.getElementById("baby_scale1").innerHTML = family_data.baby>1e4?"Newborns above 10K: cost is under the first soft cap (^1.5)<br>":""
-        document.getElementById("baby_scale2").innerHTML = family_data.baby>1e8?"Newborns above 100M: cost is under the second soft cap (^1.75)<br>":""
-        document.getElementById("baby_scale3").innerHTML = family_data.baby>1e12?"Newborns above 1T: cost is under the third soft cap (^2.0)<br>":""
+        document.getElementById("baby_scale2").innerHTML = family_data.baby>1e8?"Newborns above 100M: cost is under the second soft cap (^2.0)<br>":""
+        document.getElementById("baby_scale3").innerHTML = family_data.baby>1e12?"Newborns above 1T: cost is under the third soft cap (^2.5)<br>":""
     }
     else{
         family_locked.style.display='block';
@@ -3724,7 +3740,12 @@ function update_displayed_family_members(){
             //console.log('created',r);
         }
     }
-
+     family_data.cap ||= 27;
+    document.getElementById("family_next_realm").innerHTML =  `<span class="${realm_rate[family_data.cap+1][4]}"> ${realm_rate[family_data.cap+1][3]} </span>`
+    document.getElementById("family_cur_power").innerText = format_number(get_character_power());
+    document.getElementById("family_next_power").innerText = format_number(PNtIC[family_data.cap]);
+    document.getElementById("family_cur_rank").innerText = get_power_rank(get_character_power()).toLocaleString('en-US');
+    document.getElementById("family_next_rank").innerText = get_power_rank(PNtIC[family_data.cap]).toLocaleString('en-US');
 }//刷新成员情况
 
 
@@ -3815,6 +3836,8 @@ let spec_stat = [[0, 'Magic Attack', '#bbb0ff','This enemy seems to have mastere
 [67, "Blood Slaughter","#f55882","How much blood have you shed for your mission?<br>When <span style='color:#FFFF00'>the character's HP exceeds the enemy's</span>, enemy damage <span style='color:#87CEFA'>increases by half</span>; otherwise it <span style='color:#87CEFA'>decreases by half</span>."],
 [68, "Scattered Petals+", "#d08e53","A curious ability that senses blood aura and applies it to attacks.<br>The character's attack effectiveness is reduced by <span style='color:#87CEFA'>10%</span> of (enemy HP / character HP)<br>."],
 [69, "Counter" , "#B30000", "Before battle, the enemy adds <span style='color:#87CEFA'>100%</span> of the character's attack to its own"],
+[70, "Greed ω", "#dfe650",function(enemy){return `This enemy seems very sensitive to money.<br>Enemy damage is divided by <span style='color:#87CEFA'>(1 + √(player money/${format_money(enemy.spec_value[70])}) )</span>`}],
+[71, "God-Emperor's Power" , "#B3FFB3", "Each time the enemy attacks, it grants the player the <span style='color:#FFFF00'>God-Emperor's Power</span> effect for 5 seconds (does not stack). If the player is not carrying the effect when hit, that attack's damage is <span style='color:#87CEFA'>reduced to zero</span>. <span style='color:#FFFF00'>God-Emperor's Power</span> multiplies <span style='color:#87CEFA'>ATK/DEF/AGI/max HP by 100.81</span>.<br><span style='color:#FFFF00'>God-Emperor's Power</span> vanishes automatically when changing zones, and while carrying it the family system cannot unlock new realms."],
 
 ];
 //超过25倍倍率的攻击暂时视为必中！
@@ -3839,7 +3862,7 @@ function create_new_bestiary_entry(enemy_name) {
     
     const enemy = resolve_enemy_template(enemy_name);
     if(enemy == undefined){
-        enemy_killcount[enemy_name] = null;
+        delete enemy_killcount[enemy_name];
         console.warn("Tried to create a bestiary entry for undefined enemy [" + enemy_name + "]");
         return;
     }
@@ -4489,5 +4512,5 @@ export {
     clear_levelary_tooltip,
     update_displayed_family,
     update_displayed_family_members,
-    format_numberL,
+    format_numberL,get_character_power,
 }

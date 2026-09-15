@@ -3233,7 +3233,62 @@ class Textline {
             }),
         }
     });
+    
 
+    dialogues["昊荒"] = new Dialogue({
+        name: "Haohuang",
+        textlines: {
+            "hh1": new Textline({ 
+                is_unlocked: false,
+                name: "Politely ask to enter the [Ruined Domain]",
+                text: "[Haohuang] Heh, isn't this the little girl who watched our fight outside Shenglü City, trembling in fear?<br>I'll say it once more: the [Ruined Domain] is no place for you!<br>My superior gave strict orders: let one person in, and half my family fortune is forfeit!<br>",
+                unlocks: {
+                    textlines: [{dialogue: "昊荒", lines: ["hh2"]}],
+                },
+                
+                locks_lines: ["hh1"],
+            }),
+            
+            "hh2": new Textline({ 
+                is_unlocked: false,
+                name: "(Jingle the coin purse) Want some?",
+                text: "[Haohuang] If it were anyone else I'd have let them through long ago.<br>But you, Neko...<br>Five territories around, who doesn't know you drag your whole family wherever you go!<br>Sending family members to explore secret realms!<br>And then every secret realm in the whole territory gets picked clean!!<br>If I let you in, the fine would be thousands of Xuelo Crystals!<br>I couldn't pay that even if I sold myself! Aaargh!",
+                unlocks: {
+                    textlines: [{dialogue: "昊荒", lines: ["hh3"]}],
+                },
+                
+                locks_lines: ["hh2"],
+            }),
+            "hh3": new Textline({ 
+                is_unlocked: false,
+                name: "Then... shall we have a go?",
+                text: "[Haohuang] If it's a fight you want, a fight you'll get!<br>I have six Bright Red Crystals at my back!<br>I am invincible!",
+                unlocks: {
+                    locations:["鲜血峰 - X"],
+                },
+                
+                locks_lines: ["hh3"],
+            }),
+        }
+    });
+
+
+    dialogues["精血石碑"] = new Dialogue({
+        name: "Blood Essence Stele",
+        starting_text: "Catch up on the [Blood Essence Refining] technique",
+        textlines: {
+            "jxsb": new Textline({ 
+                is_unlocked: true,
+                name: "Blood Essence Refining / free on click!! (will be removed in 3.51)",
+                text: "...",
+                unlocks: {
+                    flags:["is_Cblood_unlocked"],
+                },
+                
+                locks_lines: ["jxsb"], //upstream typo "jsxb" crashes start_textline
+            }),
+        }
+    });//WIP 3.53移除
 })();
 
 export {dialogues};

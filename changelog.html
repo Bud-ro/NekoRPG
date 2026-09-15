@@ -7,6 +7,88 @@
 .coin_moneyQa{color: rgb(255, 253, 119);-webkit-text-stroke: 0.5px plum;}
 .coin{font-weight: bold;}
 </style>>_
+<br>V3.47: Great Blue King & Blood Essence Refining! [2026-09-12]
+<br>·Slightly adjusted the font styling of Xuelo Crystals and 500%+ quality equipment.
+<br>·<span style="background: linear-gradient(to bottom right,red,white,red);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;"><b>Sample(Before)</b></span>-><span style="background: linear-gradient(to bottom right,red,white,red);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke: 0.5px #ff8080;"><b>Sample(After)</b></span>
+<br>·Added the [Ruined Domain] location, with its description and BGM.
+<br>·Added the <span class='realm_cloudy'>Great Blue King Yusna [BOSS]</span>'s thumbnail, combat stats and special abilities.
+<br>·Added the special ability [God-Emperor's Power]. Roughly: when you get hit you receive a 5-second super-strong buff, and if you don't have the buff you're immune to that one attack.
+<br>·The special ability [God-Emperor's Power] vanishes automatically when changing zones, and while you carry it the family system cannot unlock new realms.
+<br>·Added the item [<img src="image/item/C4_blood_essence.png">Pure Blood Essence]; how to obtain it is described in the Blood Essence unlock notice and in Starlight Skyhue: Blood Slaughter.
+<br>·Amount gained = overheal / 100T. Simple enough. Note that healing used to restore lost HP does not count as overheal.
+<br>·Added the Illusion Heart converter, inside [Stratum Drilling].
+<br>·Added the [Blood Peak Heart]. Effect: all stats *1.15.
+<br>·All the other materials already existed. Required items: <img src="image/item/C4_blood_essence.png">Pure Blood Essence*5, <img src="image/item/fantasy_heart.png">Illusion Heart (Material)*1, <img src="image/item/blood_flower_king.png">Blood-Burning Flower King*1, <img src="image/item/evolve_1e17.png">Intermediate Evolution Crystal*1, <img src='image/item/biohill_restricter.png'>Blood Peak Limiter*10, <img src='image/item/biohill_enhancer.png'>Blood Peak Amplifier*10, <img src='image/item/blomond_ingot.png'>Blood Diamond Ingot*99.
+<br>·Fixed every changelog thumbnail being broken, and <img src="image/item/C4_blood_essence.png">Pure Blood Essence having no image.
+<br>·Fixed the Great Blue King's base aura being 30% instead of 100%.
+<br>·Fixed the [God-Emperor's Power] clear-on-move mechanic; moving no longer freezes time.
+<br>·Fixed stats not being recalculated when [God-Emperor's Power] is granted, which left the boss still unbeatable.
+<br>·Fixed stats not being recalculated when [God-Emperor's Power] is removed, which let you massacre mobs or unlock Nimbus 8/9.
+<br>·Fixed Haohuang unlocking is_CBlood_unlocked while the check was for is_Cblood_unlocked.
+<br>·Since the boss cannot be refought, a temporary NPC [Blood Essence Stele] was placed in the [Ruined Domain]. Please unlock it before 3.60...
+<br>·Fixed the sidebar notice for unlocking [Blood Essence Refining] showing undefined, because it was bound to is_Cblood_enabled.
+<br>·Fixed overheal jamming the combat loop, because it called format_numberL, which was not defined in main.js.
+<br>·Since in practice even 1T of overheal is hard to reach, and the Blood Peak Heart needs five <img src="image/item/C4_blood_essence.png">Pure Blood Essence, the <img src="image/item/C4_blood_essence.png">Pure Blood Essence yield was raised 100x.
+<br>·Fixed a parameter passed when granting Blood Essence having the wrong case yet again, and removed some debug output.
+<br>
+<br>
+<br>V3.46: Haohuang & the Third-Generation Merchant! [2026-09-09]
+<br>·[Phantom Rune Spirit Array] no longer stops working at <span class='realm_cloudy'><b>Nimbus Rank: Stage 4</b></span>. Nobody uses it anyway.
+<br>·Added [Reputation Merchant III]. This time the stock was carefully designed:
+<br>·You cannot craft anything from purchases alone (except the money-losing potions).
+<br>·To stop people buying back and forth to make <img src='image/item/red_tungsten_ingot.png'>Red Tungsten Ingots, [Reputation Merchant II] no longer sells <img src='image/item/explode_powder.png'>Deflagration Powder.
+<br>·If influence exceeds 100M, [Reputation Merchant III] has a 20% chance to stock a <img src='image/item/blood_flower_king.png'>Blood-Burning Flower King.
+<br>·Fixed the XP from <img src='image/item/evolve_1e16_shard.png'>Intermediate Evolution Crystal Shards being level-suppressed by 99%.
+<br>·Also, the <img src='image/item/evolve_1e16_shard.png'>Intermediate Evolution Crystal Shard's realm cap was raised to <span class='realm_cloudy'>Nimbus Rank: Stage 3</span>, and its XP went from 1000T to 1Q.
+<br>·After loading completes, the game now checks whether the [Drilling] skill's total XP is >1; if so it grants 0.01 XP (no bonuses) to refresh the skill, fixing the grapple speed not displaying after a refresh.
+<br>·This time you can probably really sell Big Bro Feng. Wrapping the calculation in a function avoids the error from accessing character inside index.
+<br>·Also added a dynamic hint when your ranking isn't high enough.
+<br>·Added <span class="realm_cloudy">Haohuang</span>'s story. It explains why they were fighting, and in a sense hints at using the <img src='image/item/biohill_restricter.png'>Blood Peak Limiter to lower the difficulty.
+<br>·Added <span class="realm_cloudy">Haohuang</span>'s battle. He got a [Greed ω] special ability; see for yourself what it does.
+<br>·Added [Blood Peak - EX], currently just a placeholder. Stuffed inside: a Na Family Attendant picture, and a [near-Dust Rank] Great Blue King Yusna with 99999Dd HP/DEF/AGI.
+<br>·The reason its attack isn't 99999Dd is that you'd have a field day grinding on it.
+<br>·When a number to be formatted exceeds 1e53, [scientific notation] is forced, to avoid undefined units.
+<br>·Clearing [Blood Peak - X] unlocks an is_CBlood_unlocked global flag.
+<br>·Useless for now, but come V3.47 you'll be able to grab enemies and refine them on the spot.
+<br>·By popular demand, Nayaka influence refined per click: 1% -> 10%.
+<br>
+<br>
+<br>V3.45: Transitional Version ~ Six Adjustments [2026-09-07]
+<br>·If your realm exceeds a consumable's realm cap and you batch-use more than 100, they are cleared outright with a notice. (This is to prevent lag...)
+<br>·The level factor in [Stratum Drilling]'s grapple catch check was raised; at level 20 the catch radius is now double that of level 0.
+<br>·Fixed the Blood Peak Amplifier actually capping at 999025 instead of 990025, which made the aura cap 5022.5% instead of 5000%.
+<br>·Because someone cheated so hard they unlocked family system Domain 1 and crashed the game, the power needed for Domain 1 was raised to float32_max.
+<br>·Selling Big Bro Feng now uses the new power formula, and the requirement was relaxed to top 10.
+<br>·Balance: clearing 4-4-2 now unlocks Stratum Drilling, and 4-4-3 is the Detour. Absolutely not because Sayuki got tilted failing 4-4-3.
+<br>·Balance: XP required from <span class='realm_cloudy'>Nimbus Rank: Stage 2</span> through <span class='realm_cloudy'>Nimbus Rank: Stage 4 (Early)</span> reduced by half.
+<br>·They give a lot of stats, but sometimes you really do need those stats to get through...
+<br>·Added a low-tier treasure fish filter. Adjustable from 0~3... if you only want <img src='image/item/blood_flower_king.png'>Blood-Burning Flower Kings, set it to 2. Setting 3 is purely fishing for easter eggs.
+<br>·Balance: [Drilling: Master] Lv.20 now spawns a treasure fish every 0.5s instead of 1s.
+<br>
+<br>
+<br>V3.44: New Family Unlock Method & Power Calculation Adjustment & Character Realm Subdivision! [2026-09-06]
+<br>·Changed the power calculation: ATK/DEF/AGI are still summed, but stats that only affect DPS (attack speed / attack multiplier / average crit, etc.) are now square-rooted.
+<br>·This causes the displayed ranking to drop somewhat.
+<br>·The family's second soft cap was strengthened to ^2.0 and the third to ^2.5. Without another cut it would go completely off the charts...
+<br>·Added raising the cats' realm cap based on power; a sidebar notice appears when the cap rises.
+<br>·Added three hint lines at the bottom of the family member table: which realm unlocks next, the required power, and the required ranking.
+<br>·Listed a power requirement table from <span class='realm_cloudy'>Nimbus Rank: Stage 2</span> to <span class='realm_cloudy'>Nimbus Rank: Pinnacle</span>.
+<br>·Roughly: take the weakest mob of that level, ATK+DEF sum *5 to compensate for the uncounted AGI, attack speed and crit, then adjust a little for special abilities.
+<br>·Power needed to open stages 2~9: 666B, 1.8005T, 6.95T, 41.4T, 116.6T, 322.5T, 720T, 2639T respectively.
+<br>·The corresponding new rankings are 434090, 187796, 61778, 14891, 6681, 3093, 1704, 665.
+<br>·The weakest <span class='realm_domain'>Domain 1 mob</span> corresponds to roughly 143. Handy for explaining some out-of-town powerhouses...
+<br>·Fine-tuned the ATK/DEF/AGI gains of some realms (<span class='realm_sky'>Sky Rank: Stage 8</span> +15M, <span class='realm_sky'>Sky Rank: Breakthrough</span> +150M, <span class='realm_cloudy'>Nimbus Rank: Stage 3</span> -2.5B) so the total stats come out round.
+<br>·<span class='realm_cloudy'>Nimbus Rank: Stage 3</span>'s 20B stats were deferred to <span class='realm_cloudy'>Nimbus Rank: Stage 4 (Early)</span>, and its XP requirement was lowered.
+<br>·Starting from <span class='realm_cloudy'>Nimbus Rank: Stage 4</span>, character realms are subdivided into Early and Late, with stats granted at roughly a 2:3 ratio. This is to smooth out the growth curve...
+<br>·After all, the attack that <span class='realm_cloudy'>Nimbus Rank: Stage 4 (Early)</span> alone gives is as much as a <img src='image/item/gem74_1B.png'>Mythic Green Gem at 40 SCGV under the 3x soft cap!
+<br>·SCGV rewards are only granted when advancing from [Late] to [Early]. [Late] and [Early] count as the same realm for over-/under-level calculations.
+<br>·In Nimbus Rank, advancing from [Late] to [Early] gives 1.6x global XP, but [Early] to [Late] only gives 1.2x.
+<br>·Changed the realm caps of many consumables.
+<br>·Fixed Blood Peak - 5's base aura being the same as Blood Peak - 4's.
+<br>·Fixed family power showing 2.0049 (initial state) after a refresh.
+<br>·Fixed high-tier treasure fish in [Stratum Drilling] appearing far less often than stated; rnd*rnd was changed to (rnd+rnd)/2.
+<br>
+<br>
 <br>V3.43: Blood Peak - Difficulty Adjustment [2026-08-30]
 <br>·Added the <img src='image/item/biohill_restricter.png'>Blood Peak Limiter and <img src='image/item/biohill_enhancer.png'>Blood Peak Amplifier.
 <br>·The former multiplies this zone's aura by (1-0.2x) (capped at 5), the latter multiplies aura by (1+0.2√x) (capped at 999025).

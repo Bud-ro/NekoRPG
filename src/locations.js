@@ -401,7 +401,7 @@ class Combat_zone {
                 }
                 const key_id2 = item_templates["血峰增幅器"].getInventoryKey();
                 let key_cnt2 = character.inventory[key_id2]?character.inventory[key_id2].count:0;
-                key_cnt2 = Math.min(key_cnt2,999025);
+                key_cnt2 = Math.min(key_cnt2,990025);
                 if(key_cnt2 != 0){
                     halo_mul *= 1 + 0.2 * (key_cnt2 ** 0.5);
                 }
@@ -5110,7 +5110,8 @@ function get_location_type_penalty(type, stage, stat) {
         },
         repeatable_reward: {
             xp: 400e12,
-            locations: [{location: "毬毬山谷 - 3"},{location: "毬毬山谷 - 歧路"}],
+            locations: [{location: "毬毬山谷 - 3"}],
+            textlines: [{dialogue: "地层钻探", lines: ["dczt"]}],
         },
         unlock_text : "[Neko] Beat the previous 20 waves of enemies and freed up a usable Secret Realm... the enemies ahead are even stronger. Better rest here a bit first.",
     });
@@ -5130,8 +5131,7 @@ function get_location_type_penalty(type, stage, stat) {
         },
         repeatable_reward: {
             xp: 500e12,
-            locations: [{location: "毬毬山谷 - 4"}],
-            textlines: [{dialogue: "地层钻探", lines: ["dczt"]}],
+            locations: [{location: "毬毬山谷 - 4"},{location: "毬毬山谷 - 歧路"}],
         },
         unlock_text : "[Neko] A black iron obelisk?! This place must hold an extraordinary chance to upgrade my comprehension!",
     });
@@ -5197,8 +5197,8 @@ function get_location_type_penalty(type, stage, stat) {
         connected_locations: [{location: locations["毬毬山谷"], custom_text: "Return to Puffball Valley"}], 
         description: "The border between Shenghuang Territory and Lanling Territory, where fighting never stops and blood flows in rivers. This main peak is the [Great Blue King]'s domain. [End of content before V3.50]",
         name: "Blood Peak", 
-        traders: [],
-        dialogues: [],
+        traders: ["声望商人·三代"],
+        dialogues: ["昊荒"],
         is_unlocked: false,
         bgm: 25,
     });//4-5
@@ -5289,7 +5289,7 @@ function get_location_type_penalty(type, stage, stat) {
         enemy_count: 20, 
         enemies_list: ["鲜红水晶","撼瀚野熊","鲑红腐殖质","大红蜕钳蝎","红白闪"],
         enemy_group_size: [4,4],
-        enemy_stat_halo:0.20,
+        enemy_stat_halo:0.25,
         is_unlocked: false, 
         types: [],
         name: "Blood Peak - 5",
@@ -5302,6 +5302,7 @@ function get_location_type_penalty(type, stage, stat) {
         repeatable_reward: {
             xp: 1600e12,
             //locations: [{location: "鲜血峰 - X"}],
+            textlines: [{dialogue: "昊荒", lines: ["hh1"]}],
         },
     });
     locations["鲜血峰"].connected_locations.push({location: locations["鲜血峰 - 1"]}); 
@@ -5309,8 +5310,53 @@ function get_location_type_penalty(type, stage, stat) {
     locations["鲜血峰"].connected_locations.push({location: locations["鲜血峰 - 3"]}); 
     locations["鲜血峰"].connected_locations.push({location: locations["鲜血峰 - 4"]}); 
     locations["鲜血峰"].connected_locations.push({location: locations["鲜血峰 - 5"]}); 
-/* 
-*/
+    locations["鲜血峰 - X"] = new Challenge_zone({
+        description: "Even if you defeat him, you still can't enter the Ruined Domain. His superior, the Great Blue King, is still in the way.", 
+        enemy_count: 1, 
+        enemies_list: ["昊荒[BOSS]"],
+        enemy_group_size: [1,1],
+        enemy_stat_halo:0.30,
+        types: [],
+        is_unlocked: false, 
+        is_challenge: true,
+        name: "Blood Peak - X",
+        bgm:25,
+        parent_location: locations["鲜血峰"],
+        repeatable_reward: {
+            locations: [{location: "鲜血峰 - EX"}],
+            flags: ["is_Cblood_unlocked"],
+        },
+    });
+    locations["鲜血峰 - EX"] = new Challenge_zone({
+        description: "Now this is a real fight! This power isn't yours... but even so, it's still useful for training skills.", 
+        enemy_count: 1, 
+        enemies_list: ["大青王尤斯纳[BOSS]"],
+        enemy_group_size: [1,1],
+        enemy_stat_halo:1.00,
+        types: [],
+        is_unlocked: false, 
+        is_challenge: true,
+        name: "Blood Peak - EX",
+        bgm:25,
+        parent_location: locations["鲜血峰"],
+        repeatable_reward: {
+            locations: [{location: "破败之域"}],
+        },
+    });
+    locations["鲜血峰"].connected_locations.push({location: locations["鲜血峰 - X"]}); 
+    locations["鲜血峰"].connected_locations.push({location: locations["鲜血峰 - EX"]}); 
+
+    locations["破败之域"] = new Location({ 
+        connected_locations: [{location: locations["鲜血峰"], custom_text: "Return to Blood Peak"}], 
+        description: "A large secret realm hidden underground where three territories meet. The [Devout Heart] system, the only one not banned here, turns into first-rate cultivation fodder once trained to Sky Rank: Pinnacle, and precisely because of that, this place can raise large numbers of outside Nimbus Rank powerhouses. [End of content before V3.60]",
+        name: "Ruined Domain", 
+        traders: [],
+        dialogues: ["精血石碑"],//WIP:在3.514删除
+        is_unlocked: false,
+        bgm: 26,
+    });//4-6
+    locations["鲜血峰"].connected_locations.push({location: locations["破败之域"]});
+
 
     locations["Nearby cave"] = new Location({ 
         connected_locations: [{location: locations["Village"], custom_text: "Go outside and to the village"}], 

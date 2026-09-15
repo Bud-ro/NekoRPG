@@ -680,3 +680,25 @@ Terms introduced when the translation was rebased from V2.22c onto upstream V3.4
 
 - 出芽X茸战士 → Budding X Fluffy Warrior; 敌意X → Hostile X; 水牢X → Water Prison X; 幻境X → Illusion X; 燕岗X小队/大队 → Yangang X Squad/Battalion.
 - Suffixes `[BOSS]`, `[SP]`, `[x10]`, `[放水 ver.]` → `[BOSS]`, `[SP]`, `[x10]`, `[Holding Back ver.]`.
+
+## V3.44–V3.47f additions (2026-09)
+
+| Chinese | English |
+|---------|---------|
+| 云霄级四阶·前期 / ·后期 (character realms 32–43) | Nimbus Rank: Stage 4 (Early) / (Late) … Pinnacle (Early) / (Late) |
+| 昊荒[BOSS] | Haohuang [BOSS] |
+| 大青王尤斯纳[BOSS] | Great Blue King Yusna [BOSS] |
+| 赌之神帝 | God-Emperor of Gambling |
+| 神帝之力 (effect / spec 71) / 神帝·护盾 | God-Emperor's Power / God-Emperor: Shield |
+| 贪婪 ω (spec 70) | Greed ω |
+| 精血 / 至纯精血 | Blood Essence / Pure Blood Essence |
+| 精血炼化 / 精血提炼 / 提炼精血 | Blood Essence Refining / Refine Blood Essence |
+| 精血石碑 | Blood Essence Stele |
+| 破败之域 | Ruined Domain |
+| 虔心 (体系) | Devout Heart (system) |
+| 血峰之心 | Blood Peak Heart |
+| 幻境之心·材 | Illusion Heart (Material) |
+| 声望商人·三代 | Reputation Merchant III |
+| 宝藏鱼 / 低阶宝藏鱼过滤器 | treasure fish / low-tier treasure fish filter |
+| 战力 | power |
+| 燕岗领排名 (short form in stats) | Yangang Ranking |

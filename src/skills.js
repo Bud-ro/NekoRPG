@@ -1762,7 +1762,7 @@ Multiplies AP with daggers by ${Math.round((skills["Daggers"].get_coefficient("m
     },
     get_effect_description: ()=> {
       let value = skills["GroundDigging"].current_level;
-      return `Grapple radius ${format_number(16+0.5*value)}px, swing speed ${format_number(0.2+0.02*value)}/s, retrieval speed +${format_number(10*value)}%, time to find new treasure ${format_number(3-0.1*value)}s.<br><br>${format_number(character.stats.full.agility)} AGI -> ${format_number((character.stats.full.agility/1e8)**(2/3))} px/s grapple speed`;
+      return `Grapple radius ${format_number(16+0.8*value)}px, treasure fish spawn interval ${format_number(3-0.125*value)}s, swing speed ${format_number(0.2+0.02*value)}/s, retrieval speed +${format_number(10*value)}%, time to find new treasure ${format_number(3-0.1*value)}s.<br><br>${format_number(character.stats.full.agility)} AGI -> ${format_number((character.stats.full.agility/1e8)**(2/3))} px/s grapple speed`;
     },
     
     });
