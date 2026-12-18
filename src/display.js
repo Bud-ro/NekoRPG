@@ -3838,6 +3838,7 @@ let spec_stat = [[0, 'Magic Attack', '#bbb0ff','This enemy seems to have mastere
 [69, "Counter" , "#B30000", "Before battle, the enemy adds <span style='color:#87CEFA'>100%</span> of the character's attack to its own"],
 [70, "Greed ω", "#dfe650",function(enemy){return `This enemy seems very sensitive to money.<br>Enemy damage is divided by <span style='color:#87CEFA'>(1 + √(player money/${format_money(enemy.spec_value[70])}) )</span>`}],
 [71, "God-Emperor's Power" , "#B3FFB3", "Each time the enemy attacks, it grants the player the <span style='color:#FFFF00'>God-Emperor's Power</span> effect for 5 seconds (does not stack). If the player is not carrying the effect when hit, that attack's damage is <span style='color:#87CEFA'>reduced to zero</span>. <span style='color:#FFFF00'>God-Emperor's Power</span> multiplies <span style='color:#87CEFA'>ATK/DEF/AGI/max HP by 100.81</span>.<br><span style='color:#FFFF00'>God-Emperor's Power</span> vanishes automatically when changing zones, and while carrying it the family system cannot unlock new realms."],
+[72, "Legion" ,"#f527d3", "A collective that fights as an organized force. They scouted the enemy, found its realm was not high and its numbers few, and so they began the battle.<br>A legion of 10,000-1,000,000 units."],
 
 ];
 //超过25倍倍率的攻击暂时视为必中！
@@ -4171,6 +4172,7 @@ function add_bestiary_zones(enemy_name)
     if(enemy_name == "燕岗战法小队") add_bestiary_lines(43);
     if(enemy_name == "青茸茸将军") add_bestiary_lines(44);
     if(enemy_name == "翩然蝶仙") add_bestiary_lines(45);
+    if(enemy_name == "暗茸茸") add_bestiary_lines(46);
 }
 
 function reload_bestiary(){

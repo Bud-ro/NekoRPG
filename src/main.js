@@ -118,9 +118,9 @@ window.REALMS=[
 [30,"Nimbus Rank: Stage 2",150e8,28000e8,600e16,"cloudy"],//225e 4z 
 [31,"Nimbus Rank: Stage 3",375e8,4.5e12,3600e16,"cloudy"],//600e 8.5z 
 [32,"Nimbus Rank: Stage 4 (Early)",600e8,7.5e12,14400e16,"cloudy"],//1200e 14z 
-[33,"Nimbus Rank: Stage 4 (Late)",800e8,10e12,170.1411e36,"cloudy"],//2000e 24z 
+[33,"Nimbus Rank: Stage 4 (Late)",800e8,10e12,28800e16,"cloudy"],//2000e 24z 
 //1500e 划分:600+900
-[34,"Nimbus Rank: Stage 5 (Early)",1,1,1,"cloudy"],//下面没填数据
+[34,"Nimbus Rank: Stage 5 (Early)",1,1,170.1411e36,"cloudy"],//下面没填数据
 [35,"Nimbus Rank: Stage 5 (Late)",1,1,1,"cloudy"],
 [36,"Nimbus Rank: Stage 6 (Early)",1,1,1,"cloudy"],
 [37,"Nimbus Rank: Stage 6 (Late)",1,1,1,"cloudy"],
@@ -2636,6 +2636,7 @@ function do_character_combat_action({target, attack_power}, target_num,c_atk_mul
             total_kills++;
             if(target.spec.includes(61)){total_kills += 9;}
             if(target.spec.includes(64)){total_kills += 99;}
+            if(target.spec.includes(72)){total_kills += 9999;}
 
             target.stats.health = 0; //to not go negative on displayed value
         

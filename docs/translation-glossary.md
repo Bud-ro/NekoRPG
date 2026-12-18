@@ -702,3 +702,12 @@ Terms introduced when the translation was rebased from V2.22c onto upstream V3.4
 | 宝藏鱼 / 低阶宝藏鱼过滤器 | treasure fish / low-tier treasure fish filter |
 | 战力 | power |
 | 燕岗领排名 (short form in stats) | Yangang Ranking |
+| 战团 (spec 72) | Legion |
+| 秘银级魔法师 / 秘银行宫 | Mithril-Rank Mage / Mithril Palace |
+| 永夜之锋C5[BOSS] | Evernight Edge C5 [BOSS] |
+| 不朽X宝石 | Immortal X Gem |
+| 虔心钢锭 / 虔心沉淀物 / 虔心轮锋 | Devout Heart Steel Ingot / Devout Heart Sediment / Devout Heart Wheel Edge |
+| 炼魂血钻 / 炼魂轮芯 | Soul-Refining Blood Diamond / Soul-Refining Wheel Core |
+| 玄铁母锭 | Dark Iron Mother Ingot |
+| 暗茸茸 / 银茸茸聚落 | Dark Fluffy / Silver Fluffy Settlement |
+| 破败X (4-6 enemies) | Ruined X |

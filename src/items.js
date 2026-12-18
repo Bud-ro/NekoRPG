@@ -3699,6 +3699,23 @@ item_templates["Twist liek a snek"] = new Book({
             },
         }
     });
+    item_templates["炼魂轮芯"] = new WeaponComponent({
+        name: "Soul-Refining Wheel Core", description: "A mid-to-high-tier [Moonwheel] core part. The struggling souls inside will do anything to loosen their bonds a little — including finding extra loot on your enemies!",
+        component_type: "wheel core",
+        value: 2376e15,
+        component_tier: 22,
+        stats: {
+            crit_multiplier: {
+                flat: 1.2,
+            },
+            attack_power: {
+                multiplier: 1.06,
+            },
+            luck: {
+                flat: 0.05,
+            }
+        }
+    });
     item_templates["宝石轮锋"] = new WeaponComponent({
         name: "Gem Wheel Edge", description: "[Moonwheel] plating made of Gem Mother. Hmm... A1 gem ingots can't make wheel edges. No ambiguity!",
         component_type: "wheel head",
@@ -3808,6 +3825,22 @@ item_templates["Twist liek a snek"] = new Book({
             },
             attack_speed: {
                 multiplier: 1.25,
+            },
+        }
+    });
+    item_templates["虔心轮锋"] = new WeaponComponent({
+        name: "Devout Heart Wheel Edge", description: "Fights for the [God] it believes in. What the lingering souls don't know is that the definition of [God] was rewritten clean during forging.",
+        component_type: "wheel head",
+        value: 7660e15,
+        component_tier: 22,
+        name_prefix: "Devout Heart",
+        attack_value: 622.08e8,
+        stats: {
+            crit_rate: {
+                flat: 0.40,
+            },
+            attack_speed: {
+                multiplier: 1.26,
             },
         }
     });
@@ -5089,6 +5122,71 @@ item_templates["Twist liek a snek"] = new Book({
             },
         }
     });
+    //价格基本单位:218.5e15,防御基本单位:27e8 恢复基本单位 36e8
+    item_templates["虔心头盔"] = new ArmorComponent({
+        name: "Devout Heart Helmet",
+        description: "[Lord God], let me restore your power...",
+        component_type: "helmet exterior",
+        value: 1092.5e15,
+        component_tier: 22,
+        full_armor_name: "Devout Heart Helmet",
+        defense_value: 135e8,
+        stats: {
+            attack_mul: {
+                flat: 0.09,
+            },health_regeneration_flat:{
+                flat: 180e8,
+            },
+        }
+    });
+    item_templates["虔心胸甲"] = new ArmorComponent({
+        name: "Devout Heart Chestplate",
+        description: "[Lord God], let me restore your power...",
+        component_type: "chestplate exterior",
+        value: 1748e15,
+        component_tier: 22,
+        full_armor_name: "Devout Heart Chestplate",
+        defense_value: 216e8,
+        stats: {
+            attack_mul: {
+                flat: 0.09,
+            },health_regeneration_flat:{
+                flat: 288e8,
+            },
+        }
+    });
+    item_templates["虔心腿甲"] = new ArmorComponent({
+        name: "Devout Heart Leg Armor",
+        description: "[Lord God], let me restore your power...",
+        component_type: "leg armor exterior",
+        value: 1539.5e15,
+        component_tier: 22,
+        full_armor_name: "Devout Heart Leg Armor",
+        defense_value: 189e8,
+        stats: {
+            attack_mul: {
+                flat: 0.09,
+            },health_regeneration_flat:{
+                flat: 252e8,
+            },
+        }
+    });
+    item_templates["虔心战靴"] = new ArmorComponent({
+        name: "Devout Heart Battle Boots",
+        description: "[Lord God], let me restore your power...",
+        component_type: "shoes exterior",
+        value: 874e15,
+        component_tier: 22,
+        full_armor_name: "Devout Heart Battle Boots",
+        defense_value: 108e8,
+        stats: {
+            attack_mul: {
+                flat: 0.09,
+            },health_regeneration_flat:{
+                flat: 144e8,
+            },
+        }
+    });
 
 
 
@@ -5428,6 +5526,22 @@ item_templates["Twist liek a snek"] = new Book({
         value: 333e15,
         material_type: "metal",
         image: "image/item/blomond_ingot.png",
+    });
+    item_templates["虔心钢锭"] = new Material({
+        id: "虔心钢锭",
+        name: "Devout Heart Steel Ingot", 
+        description: "Dark Iron Mother fused, by way of Pure Blood Essence, with the strands of faith condensed from countless [Devout Heart] cultivators. Neko, why is your Human Emperor Wheel belching black smoke...", 
+        value: 655e15,
+        material_type: "metal",
+        image: "image/item/pious_ingot.png",
+    });
+    item_templates["炼魂血钻"] = new Material({
+        id: "炼魂血钻",
+        name: "Soul-Refining Blood Diamond", 
+        description: "Imprisons Sky Rank souls that refuse to give up their faith. Empowered by army souls, they will surely escape one day... and it is exactly that will which powers the barrier system and the wheel core's flight system.", 
+        value: 594e15,
+        material_type: "metal",
+        image: "image/item/soul_diamond.png",
     });
 })();
 //矿石
@@ -6169,6 +6283,35 @@ item_templates["Twist liek a snek"] = new Book({
         effects: [],
         gem_value: 1e9,
     });
+    item_templates["不朽黄宝石"] = new UsableItem({
+        name: "Immortal Yellow Gem", 
+        description: "Though it can't carry you to the Immortal realm, it is still a treasure few in the territory can match. On use, randomly grants +2B ATK/DEF/AGI or +400B HP", 
+        value: 2e9,
+        image: "image/item/gem81_2B.png",
+        effects: [],
+        gem_value: 2e9,
+    });item_templates["不朽蓝宝石"] = new UsableItem({
+        name: "Immortal Blue Gem", 
+        description: "Though it can't carry you to the Immortal realm, it is still a treasure few in the territory can match. On use, randomly grants +5B ATK/DEF/AGI or +1T HP", 
+        value: 5e9,
+        image: "image/item/gem82_5B.png",
+        effects: [],
+        gem_value: 5e9,
+    });item_templates["不朽红宝石"] = new UsableItem({
+        name: "Immortal Red Gem", 
+        description: "Though it can't carry you to the Immortal realm, it is still a treasure few in the territory can match. On use, randomly grants +10B ATK/DEF/AGI or +2T HP", 
+        value: 10e9,
+        image: "image/item/gem83_10B.png",
+        effects: [],
+        gem_value: 10e9,
+    });item_templates["不朽绿宝石"] = new UsableItem({
+        name: "Immortal Green Gem", 
+        description: "Though it can't carry you to the Immortal realm, it is still a treasure few in the territory can match. On use, randomly grants +20B ATK/DEF/AGI or +4T HP", 
+        value: 20e9,
+        image: "image/item/gem84_20B.png",
+        effects: [],
+        gem_value: 20e9,
+    });
 })();
 
 
@@ -6783,7 +6926,19 @@ item_templates["Twist liek a snek"] = new Book({
         value: 128e15,
         image: "image/item/pink_fragment.png",
     });
-
+    //4-6 价格max=324
+    item_templates["虔心沉淀物"] = new Loot({
+        name: "Devout Heart Sediment", 
+        description: "Beguiled [Devout Heart] cultivators are refined by cultivators of superior systems once they reach Sky Rank: Pinnacle. The refining is never perfect, though, and leaves behind a sediment of faith and energy...", 
+        value: 324e15,
+        image: "image/item/pious_sediment.png",
+    });
+    item_templates["玄铁母锭"] = new Loot({
+        name: "Dark Iron Mother Ingot", 
+        description: "Balanced and mild in nature, but its base stats fall short of being useful at this stage. Even so, it is a fine metal for holding other powers.", 
+        value: 245e15,
+        image: "image/item/darkiron_ingot.png",
+    });
     
 
 

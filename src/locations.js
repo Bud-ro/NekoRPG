@@ -5351,12 +5351,137 @@ function get_location_type_penalty(type, stage, stat) {
         description: "A large secret realm hidden underground where three territories meet. The [Devout Heart] system, the only one not banned here, turns into first-rate cultivation fodder once trained to Sky Rank: Pinnacle, and precisely because of that, this place can raise large numbers of outside Nimbus Rank powerhouses. [End of content before V3.60]",
         name: "Ruined Domain", 
         traders: [],
-        dialogues: ["精血石碑"],//WIP:在3.514删除
+        dialogues: ["精血石碑"],
         is_unlocked: false,
         bgm: 26,
     });//4-6
     locations["鲜血峰"].connected_locations.push({location: locations["破败之域"]});
 
+    locations["秘银行宫"] = new Location({ 
+        connected_locations: [{location: locations["破败之域"], custom_text: "Return to the combat zone"}], 
+        description: "\"Patriarch, is it really okay for us to seize someone else's home and move in like this?!\" \"Relax... he can't come back while he's guarding 4-6-X. And once 4-6-X is cleared, he won't be able to beat us anyway.\"",
+        name: "Mithril Palace", 
+        traders: ["物品存储箱"],
+        dialogues: [],
+        sleeping: {
+            text: "Use the Mithril-Rank Mage's training resources [+276480XP/s]",
+            xp: 276480,
+        },
+        crafting: {
+            is_unlocked: true, 
+            use_text: "Use the Mithril-Rank Mage's C6-grade crafting bench [Tier+22]", 
+            tiers: {
+                crafting: 22,
+                forging: 22,
+                smelting: 22,
+                cooking: 22,
+                alchemy: 22,
+            }
+        },
+        is_unlocked: false,
+        bgm: 26,
+    });//4-6休息区
+    locations["破败之域"].connected_locations.push({location: locations["秘银行宫"]});
+
+    locations["破败之域 - 1"] = new Combat_zone({
+        description: "A lawless secret realm between three territories. Even Sky Rank: Pinnacle powerhouses must band into clans to survive here.", 
+        enemy_count: 20, 
+        enemies_list: ["红白闪","暗茸茸","银白穿心之刃","暗茸茸战士","银茸茸聚落"],
+        enemy_group_size: [4,4],
+        is_unlocked: true, 
+        types: [],
+        name: "Ruined Domain - 1",
+        rank:351, 
+        bgm:26,
+        parent_location: locations["破败之域"],
+        first_reward: {
+            xp: 6000e12,
+        },
+        repeatable_reward: {
+            xp: 2000e12,
+            locations: [{location: "破败之域 - 2"}],
+        },
+    });
+    locations["破败之域 - 2"] = new Combat_zone({
+        description: "A lawless secret realm between three territories. All kinds of dark cultivation methods circulate here: their practitioners have no future. But without them, those practitioners might not even have a present.", 
+        enemy_count: 20, 
+        enemies_list: ["欺诈面具人","破败狩魂人","蒙面将军","破败堕落法师","破败牛头"],
+        enemy_group_size: [4,4],
+        is_unlocked: false, 
+        types: [],
+        name: "Ruined Domain - 2",
+        rank:352, 
+        bgm:26,
+        parent_location: locations["破败之域"],
+        first_reward: {
+            xp: 9000e12,
+        },
+        repeatable_reward: {
+            xp: 3000e12,
+            locations: [{location: "破败之域 - 3"},{location: "破败之域 - 歧路"}],
+        },
+    });
+    locations["破败之域 - 3"] = new Combat_zone({
+        description: "A lawless secret realm between three territories. Energy leaking from years of chaotic warfare has granted sentience to nearly everything here... which in turn has only made the warfare bigger.", 
+        enemy_count: 20, 
+        enemies_list: ["基岩","童面狮心匪","破败石人王","深渊幽灵","魔灵僵尸茸茸"],
+        enemy_group_size: [4,4],
+        is_unlocked: false, 
+        types: [],
+        name: "Ruined Domain - 3",
+        rank:353, 
+        bgm:26,
+        parent_location: locations["破败之域"],
+        first_reward: {
+            xp: 12000e12,
+        },
+        repeatable_reward: {
+            xp: 4000e12,
+            locations: [{location: "破败之域 - 4"}],
+        },
+    });
+    locations["破败之域 - 4"] = new Combat_zone({
+        description: "A lawless secret realm between three territories. Machines, Wild Beasts, demons, humans... these are the backbone of this secret realm. Powerhouses above Nimbus Rank: Stage 6 no longer deign to fight in person, which is why Neko never faces a crisis she cannot escape.", 
+        enemy_count: 20, 
+        enemies_list: ["破败混乱骑士","狂妒的勇士","破败铁卫C5","破败铁卫C5","破败刽子手","破败游荡魔"],
+        enemy_group_size: [4,4],
+        is_unlocked: false, 
+        types: [],
+        name: "Ruined Domain - 4",
+        rank:354, 
+        bgm:26,
+        parent_location: locations["破败之域"],
+        first_reward: {
+            xp: 15000e12,
+        },
+        repeatable_reward: {
+            xp: 5000e12,
+            //locations: [{location: "破败之域 - X"}],
+        },
+    });
+    locations["破败之域"].connected_locations.push({location: locations["破败之域 - 1"]}); 
+    locations["破败之域"].connected_locations.push({location: locations["破败之域 - 2"]}); 
+    locations["破败之域"].connected_locations.push({location: locations["破败之域 - 3"]}); 
+    locations["破败之域"].connected_locations.push({location: locations["破败之域 - 4"]}); 
+    locations["破败之域 - 歧路"] = new Challenge_zone({
+        description: "Word is the Mithril-Rank Mage left behind a fantastic palace. He's off guarding Ruined Domain - X, with only a few robots minding the house... what an opportunity!", 
+        enemy_count: 1, 
+        enemies_list: ["永夜之锋C5[BOSS]"],
+        enemy_group_size: [4,4],
+        types: [],
+        is_unlocked: false, 
+        is_challenge: true,
+        name: "Ruined Domain - Detour",
+        bgm:26,
+        parent_location: locations["破败之域"],
+        repeatable_reward: {
+            locations: [{location: "秘银行宫"}],
+        },
+    }); 
+    locations["破败之域"].connected_locations.push({location: locations["破败之域 - 歧路"]}); 
+    /*
+    
+    */
 
     locations["Nearby cave"] = new Location({ 
         connected_locations: [{location: locations["Village"], custom_text: "Go outside and to the village"}], 

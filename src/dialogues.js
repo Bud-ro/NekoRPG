@@ -3288,7 +3288,7 @@ class Textline {
                 locks_lines: ["jxsb"], //upstream typo "jsxb" crashes start_textline
             }),
         }
-    });//WIP 3.53移除
+    });//WIP 3.60移除
 })();
 
 export {dialogues};

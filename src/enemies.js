@@ -8788,27 +8788,319 @@ class Enemy {
             //2.8U
         ],
     });
+    //4-6
+    
+    enemy_templates["暗茸茸"] = new Enemy({
+        name: "Dark Fluffy",
+        xp_value: 591286729879, 
+        description: "Looks weak, but its effective stats reach 2.5+ — five-sixths of the way to Nimbus Rank: Stage 5...", 
+        rank: 4601,
+        image: "image/enemy/E4601.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 4 ++</b></span>",
+        spec: [8],
+        spec_value:{8:40},
+        stats: {health: 198e12, attack: 26010e8, agility:10000e8, attack_speed: 1.9, defense:9610e8}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.010},
+            {item_name: "玄铁母锭", chance:0.026},
+            //5U
+        ],
+    });
+    enemy_templates["银白穿心之刃"] = new Enemy({
+        name: "Silver-White Heart-Piercing Blade",
+        xp_value: 591286729879, 
+        description: "How did you sneak in here? Your stats don't even reach the 1+ line — you only get a plus sign thanks to [Hardening]!", 
+        rank: 4602,
+        image: "image/enemy/E4602.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 4 +</b></span>",
+        spec: [63],
+        stats: {health: 184.32e12, attack: 1.849e12, agility:1.1e12, attack_speed: 1.9, defense:0.8e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.003},
+            {item_name: "C4·能量核心", chance:0.061},
+            //2.8U
+        ],
+    });
+    enemy_templates["暗茸茸战士"] = new Enemy({
+        name: "Dark Fluffy Warrior",
+        xp_value: 591286729879, 
+        description: "Let most of its prized Weaken degenerate away for a few base stats! How can a Fluffy be this dumb.", 
+        rank: 4603,
+        image: "image/enemy/E4603.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 4 ++</b></span>",
+        spec: [8],
+        spec_value:{8:10},
+        stats: {health: 320e12, attack: 3.364e12, agility:1.2e12, attack_speed: 1.9, defense:1.089e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.010},
+            {item_name: "玄铁母锭", chance:0.022},
+            //5U
+        ],
+    });
+    enemy_templates["银茸茸聚落"] = new Enemy({
+        name: "Silver Fluffy Settlement",
+        xp_value: 29712150730000, 
+        description: "Note that some skill XP ignores the under-level penalty. The 10,000x XP treasure monster makes its grand entrance!", 
+        rank: 4604,
+        image: "image/enemy/E4604.png",
+        realm: "<span class=realm_sky><b>Sky Rank: Pinnacle [x10000]</b></span>",
+        spec: [72],
+        stats: {health: 700e12, attack: 2.6e12, agility:1.3e12, attack_speed: 1.9, defense:1.1e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.003},
+            {item_name: "灰暗军魂", chance:0.027},
+            //2.8U[C4+1]
+        ],
+    });
+    enemy_templates["欺诈面具人"] = new Enemy({
+        name: "Deceitful Masked Man",
+        xp_value: 591286729879, 
+        description: "Wheel Edge fanatics are in trouble now. We urgently need some kind of defensive item...", 
+        rank: 4605,
+        image: "image/enemy/E4605.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 4 ++</b></span>",
+        spec: [9],
+        stats: {health: 150e12, attack: 4.1e12, agility:1.4e12, attack_speed: 1.9, defense:1.4e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.010},
+            {item_name: "虔心沉淀物", chance:0.016},
+            //5U
+        ],
+    });
+    enemy_templates["破败狩魂人"] = new Enemy({
+        name: "Ruined Soul Hunter",
+        xp_value: 591286729879, 
+        description: "Practically every zone has a troublemaker like this. Even crushing stats can't clear the screen in one hit... so it's about time for an eight-target attack!", 
+        rank: 4606,
+        image: "image/enemy/E4606.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 4 ++</b></span>",
+        spec: [60],
+        stats: {health: 840e12, attack: 2.8e12, agility:1.5e12, attack_speed: 1.9, defense:1.25e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.010},
+            {item_name: "虔心沉淀物", chance:0.018},
+            //5U
+        ],
+    });
+    enemy_templates["蒙面将军"] = new Enemy({
+        name: "Masked General",
+        xp_value: 591286729879, 
+        description: "The Thirteen Axes' leader served under him as a kid. One stat alone reaches the 2+ line — greatness needs no words.", 
+        rank: 4607,
+        image: "image/enemy/E4607.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 4 ++</b></span>",
+        spec: [4],
+        stats: {health: 600e12, attack: 5.041e12, agility:1.6e12, attack_speed: 1.9, defense:1e8}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.010},
+            {item_name: "鲜红碎片", chance:0.022},
+            {item_name: "虔心沉淀物", chance:0.01},
+            //5U
+        ],
+    });
+    enemy_templates["基岩"] = new Enemy({
+        name: "Bedrock",
+        xp_value: 591286729879, 
+        description: "Where's your Stalwart... and your HP is so low. Do you even deserve a name that stands for invincibility?!", 
+        rank: 4608,
+        image: "image/enemy/E4608.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 4 ++</b></span>",
+        spec: [],
+        stats: {health: 153.6e12, attack: 4.2e12, agility:1.7e12, attack_speed: 1.9, defense:2.1e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.010},
+            {item_name: "玄铁母锭", chance:0.025},
+            //5U
+        ],
+    });
+    enemy_templates["童面狮心匪"] = new Enemy({
+        name: "Child-Faced Lionheart Bandit",
+        xp_value: 591286729879, 
+        description: "An enemy that tries to gain the upper hand by delaying your attacks. If it summons one of its own kind, the fun really starts...", 
+        rank: 4609,
+        image: "image/enemy/E4609.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 4 ++</b></span>",
+        spec: [66,60],
+        stats: {health: 660e12, attack: 4.6e12, agility:1.8e12, attack_speed: 1.9, defense:1.024e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.010},
+            {item_name: "虔心沉淀物", chance:0.02},
+            //5U
+        ],
+    });
+    enemy_templates["破败堕落法师"] = new Enemy({
+        name: "Ruined Fallen Mage",
+        xp_value: 591286729879, 
+        description: "Really quite strong for its stage. If you insist on calling it fallen... maybe a successful advancement would have made it the Mithril-Rank Mage?", 
+        rank: 4610,
+        image: "image/enemy/E4610.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 4 ++</b></span>",
+        spec: [0,3],
+        stats: {health: 300e12, attack: 1.8e12, agility:1.9e12, attack_speed: 1.9, defense:1.8e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.010},
+            {item_name: "C4·能量核心", chance:0.04},
+            {item_name: "灰暗军魂", chance:0.025},
+            //5U
+        ],
+    });
+    enemy_templates["破败牛头"] = new Enemy({
+        name: "Ruined Bullhead",
+        xp_value: 591286729879, 
+        description: "Just a minotaur that exists to soak damage. It left home without even remembering the 'man' half of itself...", 
+        rank: 4611,
+        image: "image/enemy/E4611.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 4 ++</b></span>",
+        spec: [],
+        stats: {health: 1160e12, attack: 3.844e12, agility:2.0e12, attack_speed: 1.9, defense:1.764e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.010},
+            {item_name: "鲜红碎片", chance:0.04},
+            //5U
+        ],
+    });
+    enemy_templates["破败石人王"] = new Enemy({
+        name: "Ruined Stone Golem King",
+        xp_value: 591286729879, 
+        description: "The first enemy with King in its name that isn't BOSS-class... the Icicle Fish King doesn't count! Neko has reached the point where she can chop down kings like vegetables.", 
+        rank: 4612,
+        image: "image/enemy/E4612.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 4 ++</b></span>",
+        spec: [5,51],
+        stats: {health: 700e12, attack: 5e12, agility:2.1e12, attack_speed: 1.9, defense:2e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.010},
+            {item_name: "玄铁母锭", chance:0.035},
+            //5U
+        ],
+    });
+    enemy_templates["深渊幽灵"] = new Enemy({
+        name: "Abyss Ghost",
+        xp_value: 591286729879, 
+        description: "In certain other games a monster like this would surely have thin HP and 99% phasing. Neko doesn't do that phasing stuff... so it's been converted to equivalent HP for you! Thank you, Neko!", 
+        rank: 4613,
+        image: "image/enemy/E4613.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 4 ++</b></span>",
+        spec: [],
+        stats: {health: 2560e12, attack: 3.84e12, agility:2.2e12, attack_speed: 1.9, defense:1.6e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.010},
+            {item_name: "虔心沉淀物", chance:0.021},
+            //5U
+        ],
+    });
+    enemy_templates["魔灵僵尸茸茸"] = new Enemy({
+        name: "Demon-Spirit Zombie Fluffy",
+        xp_value: 956722026041, 
+        description: "Unexpectedly, the Nimbus 5 gatekeeper is very strong. Not a single Nimbus 4 managed to reach 3+, and its drops rival a Nimbus 5's...", 
+        rank: 4614,
+        image: "image/enemy/E4614.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 5</b></span>",
+        spec: [13,34],
+        stats: {health: 2178e12, attack: 4.7e12, agility:2.3e12, attack_speed: 1.9, defense:2.1e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.025},
+            {item_name: "灰暗军魂", chance:0.02},
+            {item_name: "虔心沉淀物", chance:0.022},
+            //9U
+        ],
+    });
+    enemy_templates["破败混乱骑士"] = new Enemy({
+        name: "Ruined Chaos Knight",
+        xp_value: 956722026041, 
+        description: "Head spinning... say, these two abilities won't conflict, will they?", 
+        rank: 4615,
+        image: "image/enemy/E4615.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 5</b></span>",
+        spec: [8,9],
+        spec_value:{8:10},
+        stats: {health: 1357.8e12, attack: 4.56e12, agility:2.4e12, attack_speed: 1.9, defense:2.34e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.025},
+            {item_name: "灰暗军魂", chance:0.05},
+            {item_name: "玄铁母锭", chance:0.02},
+            //9U
+        ],
+    });
+    enemy_templates["狂妒的勇士"] = new Enemy({
+        name: "Madly Jealous Hero",
+        xp_value: 956722026041, 
+        description: "\"There's no such thing as burst like that.\" \"You're just scared.\"", 
+        rank: 4616,
+        image: "image/enemy/E4616.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 5</b></span>",
+        spec: [7,22],
+        stats: {health: 1555.4e12, attack: 5.4e12, agility:2.5e12, attack_speed: 1.9, defense:2.22e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.025},
+            {item_name: "C4·能量核心", chance:0.06},
+            {item_name: "虔心沉淀物", chance:0.02},
+            //9U
+        ],
+    });
+    enemy_templates["破败铁卫C5"] = new Enemy({
+        name: "Ruined Iron Guard C5",
+        xp_value: 956722026041, 
+        description: "And which tech civilization's mass-produced robot are you... Repeating this one last time: a monster showing up twice in the floor manual is not a bug, it's a spawn-rate adjustment.", 
+        rank: 4617,
+        image: "image/enemy/E4617.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 5</b></span>",
+        spec: [6],
+        stats: {health: 1800e12, attack: 4.9e12, agility:2.6e12, attack_speed: 1.9, defense:1.8e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.025},
+            {item_name: "玄铁母锭", chance:0.04},
+            //9U
+        ],
+    });
+    enemy_templates["破败刽子手"] = new Enemy({
+        name: "Ruined Executioner",
+        xp_value: 956722026041, 
+        description: "Lightning five-hit whip~ No wait, it's not that slow: 1.9spd with 7-Strike is roughly 16th-note alternation at 200bpm.", 
+        rank: 4618,
+        image: "image/enemy/E4618.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 5 +</b></span>",
+        spec: [33],
+        spec_value:{33:7},
+        stats: {health: 144.5e12, attack: 6.6e12, agility:2.7e12, attack_speed: 1.9, defense:3.3e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.055},
+            {item_name: "血钻锭", chance:0.027},
+            //9U
+        ],
+    });
+    enemy_templates["破败游荡魔"] = new Enemy({
+        name: "Ruined Wandering Demon",
+        xp_value: 956722026041, 
+        description: "A bit... weak? Or rather, the one above with 3.3z defense is absurdly strong. [WIP: if it still proves completely unbeatable in V3.52, I'll toss the one above into the next zone]", 
+        rank: 4619,
+        image: "image/enemy/E4619.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 5</b></span>",
+        spec: [],
+        stats: {health: 3380e12, attack: 5.4e12, agility:2.8e12, attack_speed: 1.9, defense:2.809e12}, //血量200%
+        loot_list: [
+            {item_name: "不朽黄宝石", chance:0.025},
+            {item_name: "鲜红碎片", chance:0.015},
+            {item_name: "虔心沉淀物", chance:0.023},
+            //9U
+        ],
+    });
     
     /*
-
-["亮青水晶","Troublesome Red Bat","Fluttering Butterfly Fairy","Ruby Guard","Heart-Fire Red Fluffy"]
-["亮青水晶","Spring-Heralding Red Man-Eater","Spring-Heralding Red Man-Eater","Red-Horned Evil Tentacle","Blue Marsh Light Chaser"]
-["亮青水晶","Scorching Ghost Vine","Red-Armored Archer Squad","Gloom Twin-Sword Squad","Red Savage Warrior"]
-["鲜红水晶","Magenta Savage Warrior","Raspberry Dragon Champion","Raspberry Dragon Champion","Red Giant Brigade"]
-["鲜红水晶","Vast-Shaking Wild Bear","Salmon-Red Humus","Great Red Molting Pincer Scorpion","Red-White Flash"]
-
-除3固定光环外共19只，补2只上区的。
 
 C1 125'8626'9025          /203'6501'1074          exp
 C2 329'5128'0099          /533'1629'1173          exp
 C3 862'6757'1272          /1395'8386'2445         exp
 C4 225851433717/365435296162/591286729879
+C5 956722026041/1548008755920/2504730781961
 
-1.6U/2.8U/5.0U
-光环5%-25%
-
-云霄4+线2.854z攻防和
+9.0U/16U/28U
 云霄4++线4.408z攻防和
+6.9z(5)
+10.03z 5+
+14.59z 5++
+21.2z(6)
+
 强力技能可以适当抵扣
 
 
@@ -9843,9 +10135,22 @@ C4 225851433717/365435296162/591286729879
         xp_value: 27777890035288, //C7+ = C8--
         rank: 4599,
         image: "image/boss/B4502.png",
-        realm: "<span class=realm_world><b>Nimbus Rank: Stage 8 --</b></span>",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 8 --</b></span>",
         spec: [23,62,71],
         stats: {health: 132000e12, attack: 56e12, agility:16e12, attack_speed: 1.2, defense:14e12}, //血量200x
+        loot_list: [//3300e12*20
+        ],
+    });
+    
+    enemy_templates["永夜之锋C5[BOSS]"] = new Enemy({
+        name: "Evernight Edge C5 [BOSS]", 
+        description: "The Mithril-Rank Mage is stronger than it, after all... so the main-path boss and the detour boss swapped places!", 
+        xp_value: 2504730781961, //
+        rank: 4698,
+        image: "image/boss/B4601.png",
+        realm: "<span class=realm_cloudy><b>Nimbus Rank: Stage 5 ++</b></span>",
+        spec: [15],
+        stats: {health: 3850e12, attack: 33.33e12, agility:1.2e12, attack_speed: 1.4, defense:1}, //血量200x
         loot_list: [//3300e12*20
         ],
     });
